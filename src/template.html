@@ -123,6 +123,7 @@ nav.tabs button.on{color:var(--acc)}
 .tricard{display:flex;gap:14px;align-items:center;padding:14px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 6px 18px rgba(60,40,10,.06);touch-action:none;user-select:none;cursor:grab;margin-top:16px}
 .tricard.drag{position:fixed;z-index:20;pointer-events:none;box-shadow:0 14px 34px rgba(0,0,0,.2);transform:rotate(-2deg);margin:0}
 .tricard.ghost{opacity:.3}
+.tricard img{pointer-events:none} img{-webkit-user-drag:none;user-select:none}
 .tricard .thumb{width:64px;height:64px}
 .tricard b{font-family:Fraunces,serif;font-size:22px;font-weight:500}
 .bins{display:grid;grid-template-columns:1fr 1fr;gap:8px}

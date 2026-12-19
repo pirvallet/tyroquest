@@ -17,7 +17,7 @@ const convert = (src, fichier) => sharp(src).rotate().resize(800, 600, { fit: 'c
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   let n = 0;
-  const choixF = path.join(CAND, 'choix.json');
+  const choixF = process.env.CHOIX || path.join(CAND, 'choix.json'); // CHOIX=… pour intégrer une sélection différente
   if (fs.existsSync(choixF)) {
     const choix = JSON.parse(fs.readFileSync(choixF, 'utf8')), cands = JSON.parse(fs.readFileSync(path.join(CAND, 'candidats.json'), 'utf8'));
     for (const [id, vs] of Object.entries(choix)) for (const [v, i] of Object.entries(vs)) {

@@ -34,7 +34,7 @@ On part d'une **copie** de la base d'Oenoquest, son appli vin, elle-même issue 
 - Pour les manques, rédige `docs/images-a-generer.md` avec une consigne par image (gabarit du §10). Pivi génère les images lui-même et les dépose dans `assets/images/a-integrer/`. Tu les intègres ensuite, avec la mention `"source": "generee"` dans les crédits.
 - Jamais de marque, d'étiquette ni de logo sur les images.
 
-## État du projet (mis à jour le 19/12/2026, version 0.1.0)
+## État du projet (mis à jour le 19/12/2026, version 0.2.0)
 
 Même architecture qu'Oenoquest : un seul fichier HTML assemblé par `scripts/build.js` (`src/template.html` + `data/*.json` + images en base64 + polices + d3-geo/topojson) → `dist/index.html`. `npm run build`, puis `npm test` (Playwright avec le Chrome du Mac). Node : `export PATH=~/.local/node/current/bin:$PATH`. On ne modifie jamais `dist/` à la main.
 
@@ -42,6 +42,7 @@ Même architecture qu'Oenoquest : un seul fichier HTML assemblé par `scripts/bu
 - Labels vérifiés dans le référentiel SIQO de l'INAO (data.gouv.fr) : voir `docs/verification-labels.md`, avec les points incertains.
 - Appli : onglets Carte (France puis bassin), Apprendre (6 blocs, 2 ouverts), Jeux (Qui suis-je ? à 2 paliers, Reconnais-le, Le tri par famille ou bassin, Le chariot du resto), Carnet (dégustations, profil de goût dès 10 fiches, export/import JSON, crédits). Maîtrise et répétition espacée reprises d'Oenoquest (clés `f:` fromage, `ch:` scénario). Sauvegarde `localStorage` sous la clé `tyroquest`.
 - Sans photo, un fromage est dessiné par le pictogramme SVG de sa famille ; Reconnais-le ne se lance qu'avec au moins deux fromages photographiés.
+- Photos (0.2.0) : 15 photos Wikimedia Commons choisies par Pivi (toutes CC BY-SA, crédits dans `credits.json`). Les deux photos du mont d'or qu'il avait cochées ont été écartées (boîte imprimée « Les Monts de Joux », étalage avec étiquettes). 9 images restent à générer : voir `docs/images-a-generer.md`. La photo entière du salers montre « TRADITION SALERS » frappé dans la croûte : elle donne la réponse dans Reconnais-le, à remplacer un jour.
 - Images : `npm run images:candidats` (catégories Wikimedia Commons, le moteur de recherche de Commons refuse souvent les clients anonymes) → planche contact → `choix.json` → `npm run images:integrer`.
 - GitHub : dépôt public `pirvallet/tyroquest` (rendu public le 19/12/2026 à la demande de Pivi, comme Oenoquest). `dist/index.html` est versionné pour pouvoir l'ouvrir directement.
 - Application Android (Capacitor 8, dossier `android/`, identifiant `fr.tyroquest.app`), même démarche qu'Oenoquest : `JAVA_HOME=$(/usr/libexec/java_home -v 21) ANDROID_HOME=~/Library/Android/sdk npm run apk` → `android/app/build/outputs/apk/debug/app-debug.apk`. `npm run icons` regénère l'icône (part de fromage ocre) et l'écran de démarrage. Sauvegarde copiée dans `@capacitor/preferences` ; export du carnet par `@capacitor/filesystem` + `@capacitor/share` (le lien de téléchargement ne marche pas dans la WebView). Bouton retour : fiche, cours, partie, bassin, puis quitte depuis la carte de France. Émulateur : `A55`.
