@@ -1,0 +1,100 @@
+[
+  {
+    "id": "varie",
+    "titre": "Un plateau varié",
+    "contexte": "Fin de repas dans une auberge du Massif central. Le serveur approche le chariot.",
+    "consigne": "Choisis 3 fromages pour un plateau varié : des familles différentes, du plus doux au plus fort.",
+    "n": 3,
+    "fromages": ["comte", "saint-nectaire", "bleu-d-auvergne", "cantal", "morbier", "mont-d-or"],
+    "type": "varie",
+    "bilan": "Un bon plateau de trois mêle des familles différentes (une pressée, une molle, un bleu par exemple) et se déguste du plus doux au plus fort. Ici, saint-nectaire, cantal et morbier sont tous trois des pâtes pressées non cuites."
+  },
+  {
+    "id": "doux",
+    "titre": "Pas trop fort, s'il vous plaît",
+    "contexte": "Un ami te confie : « Je n'aime pas les goûts forts. » Il te laisse choisir pour lui.",
+    "consigne": "Choisis 2 fromages doux pour lui.",
+    "n": 2,
+    "fromages": ["salers", "fourme-d-ambert", "bleu-d-auvergne", "morbier", "mont-d-or", "saint-nectaire"],
+    "type": "regle",
+    "ok": ["fourme-d-ambert", "morbier", "saint-nectaire"],
+    "mid": { "mont-d-or": "Doux en bouche, mais son odeur de croûte lavée et sa texture coulante peuvent dérouter." },
+    "ko": {
+      "salers": "Un salers affiné est puissant et végétal : à réserver aux amateurs.",
+      "bleu-d-auvergne": "Le bleu d'Auvergne est salé et piquant ; parmi les bleus, la fourme d'Ambert est bien plus douce."
+    },
+    "bilan": "Un bleu peut être doux : la fourme d'Ambert est l'un des plus tendres. Pense aussi aux pâtes pressées non cuites jeunes, comme le morbier ou le saint-nectaire."
+  },
+  {
+    "id": "vin-jaune",
+    "titre": "Avec un vin jaune",
+    "contexte": "Une table a commandé un verre de vin jaune pour finir le repas. Elle te demande conseil.",
+    "consigne": "Choisis le fromage qui ira le mieux avec le vin jaune.",
+    "n": 1,
+    "fromages": ["comte", "bleu-d-auvergne", "mont-d-or", "gaperon", "cancoillotte", "salers"],
+    "type": "regle",
+    "ok": ["comte"],
+    "mid": {},
+    "ko": {
+      "bleu-d-auvergne": "Le sel et le piquant du bleu cherchent plutôt la douceur d'un liquoreux.",
+      "mont-d-or": "C'est bien un fromage du Jura, mais son crémeux appelle plutôt un blanc frais, un savagnin ouillé.",
+      "gaperon": "L'ail du gaperon écraserait la finesse du vin jaune.",
+      "cancoillotte": "Trop simple et trop douce face à un vin aussi puissant.",
+      "salers": "Un bon fromage puissant, mais sans lien de terroir ni d'arômes avec le vin jaune."
+    },
+    "bilan": "Comté et vin jaune, c'est l'accord de terroir par excellence : tous deux viennent du Jura et partagent des notes de noix, surtout avec un comté bien affiné."
+  },
+  {
+    "id": "bleus",
+    "titre": "Premier bleu",
+    "contexte": "Une amie n'a jamais osé goûter un bleu. Ce soir, elle veut essayer.",
+    "consigne": "Choisis le bleu idéal pour une première fois.",
+    "n": 1,
+    "fromages": ["bleu-d-auvergne", "fourme-d-ambert", "bleu-de-gex", "comte", "mont-d-or", "cantal"],
+    "type": "regle",
+    "ok": ["fourme-d-ambert"],
+    "mid": { "bleu-de-gex": "Bon choix : son persillage est discret. La fourme d'Ambert reste un cran plus douce et plus crémeuse." },
+    "ko": {
+      "bleu-d-auvergne": "Le plus salé et le plus piquant des trois bleus du chariot : mieux vaut commencer plus doucement.",
+      "comte": "Délicieux, mais ce n'est pas un bleu.",
+      "mont-d-or": "Délicieux, mais ce n'est pas un bleu.",
+      "cantal": "Délicieux, mais ce n'est pas un bleu."
+    },
+    "bilan": "Pour découvrir les persillés, on commence par les plus doux : fourme d'Ambert, puis bleu de Gex, puis bleu d'Auvergne. Le roquefort viendra plus tard."
+  },
+  {
+    "id": "hiver",
+    "titre": "Un soir de janvier",
+    "contexte": "Il neige. Le fromager te propose son chariot d'hiver.",
+    "consigne": "Choisis le fromage qui incarne le mieux la saison.",
+    "n": 1,
+    "fromages": ["mont-d-or", "salers", "comte", "saint-nectaire", "gaperon", "morbier"],
+    "type": "regle",
+    "ok": ["mont-d-or"],
+    "mid": { "comte": "Un comté de lait d'été, affiné jusqu'à l'hiver, est un beau choix ; mais il se mange toute l'année." },
+    "ko": {
+      "salers": "Le salers se fabrique l'été, à l'herbe ; il n'est pas propre à l'hiver.",
+      "saint-nectaire": "Il se trouve toute l'année : rien de saisonnier.",
+      "gaperon": "Il se trouve toute l'année : rien de saisonnier.",
+      "morbier": "Il se trouve toute l'année : rien de saisonnier."
+    },
+    "bilan": "Le mont d'or n'est vendu que de septembre à mai : c'est le fromage de l'hiver par excellence, à la cuillère ou chaud au four."
+  },
+  {
+    "id": "auvergne-rouge",
+    "titre": "Avec un rouge d'Auvergne",
+    "contexte": "Tu as ouvert une bouteille de côtes d'Auvergne, un gamay léger. Tu cherches des fromages qui lui répondent.",
+    "consigne": "Choisis 2 fromages pour un accord de terroir.",
+    "n": 2,
+    "fromages": ["cantal", "saint-nectaire", "gaperon", "comte", "mont-d-or", "bleu-de-gex"],
+    "type": "regle",
+    "ok": ["cantal", "saint-nectaire", "gaperon"],
+    "mid": {},
+    "ko": {
+      "comte": "Un très bon fromage, mais du Jura : il préfère les blancs et le vin jaune.",
+      "mont-d-or": "Du Jura, et son crémeux appelle un blanc.",
+      "bleu-de-gex": "Un bleu se marie mal avec un rouge léger : le sel durcit les tanins."
+    },
+    "bilan": "Un accord de terroir marie un fromage et un vin du même pays. En Auvergne, le gamay léger des côtes d'Auvergne accompagne bien les pâtes pressées non cuites locales."
+  }
+]

@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fffdf8">
+<title>Tyroquest — le fromage, du lait à l'assiette</title>
+<style>/*FONTS*/</style>
+<style>
+:root{
+  --bg:#fffdf8; --surf:#faf5eb; --ink:#231e17; --muted:#6f675b; --line:#ece3d3; --acc:#a5611c; --alp:#4f7a3c;
+  --s0:#f1ebdf; --s0b:#d9cfbf; --s1:#f0d9ae; --s2:#d39747; --s3:#87501a;
+  --ok:#3f7a3a; --ko:#b3261e; --chip:#f4eddf; --tint:#f7eedd;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:15px}
+.app{max-width:520px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 20px calc(96px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;margin:0;letter-spacing:-.01em}
+h1{font-size:38px;line-height:1.1} h2{font-size:26px;line-height:1.2} h3{font-size:19px}
+button{font:inherit;color:inherit;cursor:pointer;border:none;background:none;padding:0}
+input,textarea,select{font:inherit;color:inherit}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lead{font-size:15px;line-height:1.5;color:var(--muted);margin:8px 0 0}
+.bar{flex:1;height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .5s}
+.prog{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:13px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--chip);border-radius:999px;padding:3px;margin-bottom:18px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.seg button{padding:8px 16px;border-radius:999px;font-size:14px;color:var(--muted);min-height:36px;flex:none;white-space:nowrap}
+.seg button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.back{display:inline-flex;align-items:center;gap:4px;color:var(--muted);font-size:14px;min-height:44px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:15px 20px;border-radius:14px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;width:100%}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn.small{width:auto;padding:10px 16px;font-size:14px}
+.btn:disabled{opacity:.35;cursor:default}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:16px 20px;border-radius:14px;background:var(--ink);color:#fff;width:100%;margin-top:16px}
+.cta b{display:block;font-size:15px;font-weight:600} .cta small{font-size:13px;opacity:.85}
+.cta.light{background:var(--tint);color:var(--ink)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:var(--chip);font-size:13px}
+.chip.line{background:transparent;border:1px solid var(--line);color:var(--muted)}
+.chip.aop{background:var(--ink);color:#fff;font-weight:600;letter-spacing:.04em}
+.chip.igp{background:var(--alp);color:#fff;font-weight:600;letter-spacing:.04em}
+button.chip{min-height:34px}
+button.chip.on{background:var(--ink);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.section-t{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:26px 0 10px}
+.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin-top:6px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+
+/* Cartes */
+.map{position:relative;margin:8px -8px 0}
+.map svg{display:block;width:100%;height:auto}
+.map .dep{fill:#f8f3ea;stroke:#e7ddcc;stroke-width:.7}
+.map .dep.on{fill:#f3e6cc;stroke:#e2d0ad}
+.map .dep.on.tap{cursor:pointer}
+.map .dep.on.tap:hover{fill:#eedbb6}
+.map .pt{stroke:#fff;stroke-width:1.6;cursor:pointer}
+.map .pt.l0{fill:#c9bca6} .map .pt.l1{fill:var(--s1)} .map .pt.l2{fill:var(--s2)} .map .pt.l3{fill:var(--s3)}
+.map text{font-family:Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:#fffdf8;stroke-width:3px;stroke-linejoin:round}
+.map .rn{font-size:12.5px;font-weight:600;cursor:pointer} .map .rs{font-size:10.5px;fill:var(--muted)}
+.map .pl{font-size:11px;font-weight:500;cursor:pointer}
+
+/* Listes */
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;text-align:left;width:100%;background:#fff}
+.row b{font-weight:600;font-size:15px} .row small{display:block;color:var(--muted);font-size:13px;margin-top:2px;line-height:1.35}
+.row .l{display:flex;gap:12px;align-items:center;min-width:0}
+.thumb{width:52px;height:52px;border-radius:10px;flex:none;object-fit:cover;background:var(--surf);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.thumb svg{width:44px;height:44px}
+.mini{width:48px;height:4px;background:var(--line);border-radius:2px;overflow:hidden;flex:none}
+.mini i{display:block;height:100%;background:var(--acc)}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.mode{display:flex;gap:14px;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:14px;text-align:left;width:100%;background:#fff}
+.mode>svg{flex:none;margin-top:2px;color:var(--acc)}
+.mode b{display:block;font-size:16px;font-weight:600} .mode small{display:block;color:var(--muted);font-size:13px;line-height:1.4;margin-top:3px}
+.mode.soon{opacity:.55;cursor:default;background:transparent;border-style:dashed}
+.mode.tint{background:var(--tint);border-color:transparent}
+.modewrap{display:flex;flex-direction:column;gap:6px}
+.modewrap .opt-line{display:flex;justify-content:flex-end;gap:6px;margin-top:-2px}
+
+/* Navigation */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(255,253,248,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 0 calc(14px + env(safe-area-inset-bottom));z-index:5}
+nav.tabs .in{display:flex;justify-content:space-around;width:100%;max-width:520px}
+nav.tabs button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--muted);min-width:68px;padding:4px 0}
+nav.tabs button.on{color:var(--acc)}
+
+/* Jeu */
+.ghead{display:flex;align-items:center;gap:12px;margin:-6px 0 18px}
+.ghead .x{width:44px;height:44px;display:flex;align-items:center;justify-content:center;margin-left:-12px}
+.ghead .n{font-size:13px;color:var(--muted);min-width:40px;text-align:right}
+.qk{margin-bottom:8px}
+.stem{background:var(--tint);border-radius:16px;padding:16px 18px;margin-top:16px}
+.stem h2{font-size:22px}
+.clues{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.clues li{display:flex;gap:14px;align-items:baseline;padding:13px 15px;background:#fff;border-radius:12px;font-size:15px;line-height:1.4;animation:in .3s ease}
+.clues li span{font-size:12px;color:var(--muted);font-weight:600}
+.clues li.lock{background:transparent;border:1px dashed #e0cdaa;justify-content:space-between;align-items:center;padding:9px 9px 9px 15px;color:var(--muted);font-size:14px}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.ans-t{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:600;margin:24px 0 10px}
+.field input,.field textarea,.field select{width:100%;font-size:16px;padding:13px 15px;border-radius:12px;border:1px solid var(--s0b);background:var(--surf);outline:none}
+.field input:focus,.field textarea:focus{border-color:var(--ink)}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;min-height:34px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;text-align:left;font-size:15px;background:#fff}
+.opt i{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--chip);font-style:normal;font-size:12px;font-weight:600;color:var(--muted)}
+.opt.ok{border-color:var(--ok);background:#ecf4ea;color:var(--ok);font-weight:600} .opt.ok i{background:var(--ok);color:#fff}
+.opt.ko{border-color:var(--ko);background:#fbeceb;color:var(--ko)} .opt.ko i{background:var(--ko);color:#fff}
+.opt:disabled{cursor:default}
+.photo{position:relative;border-radius:16px;overflow:hidden;background:var(--surf);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .tag{position:absolute;left:10px;bottom:10px;background:rgba(255,253,248,.92);border-radius:999px;padding:4px 10px;font-size:12px;color:var(--muted)}
+.photos2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.fb{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--surf);border:1px solid var(--line);animation:in .25s ease}
+.fb .v{font-weight:600;margin-bottom:4px} .fb .v.ok{color:var(--ok)} .fb .v.ko{color:var(--ko)}
+.fb p{margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
+.fb .acts{display:flex;gap:8px;margin-top:12px;justify-content:flex-end}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:40;animation:in .2s;max-width:90vw;text-align:center}
+.end-score{font-family:Fraunces,serif;font-size:56px;line-height:1;margin:16px 0 4px}
+
+/* Le tri */
+.tricard{display:flex;gap:14px;align-items:center;padding:14px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 6px 18px rgba(60,40,10,.06);touch-action:none;user-select:none;cursor:grab;margin-top:16px}
+.tricard.drag{position:fixed;z-index:20;pointer-events:none;box-shadow:0 14px 34px rgba(0,0,0,.2);transform:rotate(-2deg);margin:0}
+.tricard.ghost{opacity:.3}
+.tricard .thumb{width:64px;height:64px}
+.tricard b{font-family:Fraunces,serif;font-size:22px;font-weight:500}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bin{min-height:64px;border:1.5px dashed var(--s0b);border-radius:14px;padding:10px 12px;text-align:left;font-size:14px;font-weight:500;background:var(--surf);display:flex;flex-direction:column;gap:4px;transition:background .15s,border-color .15s}
+.bin small{font-size:12px;color:var(--muted);font-weight:400}
+.bin.over{border-color:var(--acc);background:var(--tint)}
+.bin.ok{border-style:solid;border-color:var(--ok);background:#ecf4ea;color:var(--ok)} .bin.ko{border-style:solid;border-color:var(--ko);background:#fbeceb;color:var(--ko)}
+
+/* Le chariot */
+.cart{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ch{position:relative;border:1px solid var(--line);border-radius:14px;padding:8px;text-align:left;background:#fff;display:flex;flex-direction:column;gap:6px}
+.ch .thumb{width:100%;height:auto;aspect-ratio:4/3;border-radius:10px}
+.ch .thumb svg{width:56px;height:56px}
+.ch b{font-size:14px;font-weight:600;line-height:1.25;padding:0 2px} .ch small{font-size:12px;color:var(--muted);padding:0 2px 2px;line-height:1.3}
+.ch.on{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.ch .tick{position:absolute;top:12px;right:12px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;display:none;align-items:center;justify-content:center;font-size:13px}
+.ch.on .tick{display:flex}
+.ch.ok{border-color:var(--ok);box-shadow:inset 0 0 0 1.5px var(--ok)} .ch.mid{border-color:#c08a1e;box-shadow:inset 0 0 0 1.5px #c08a1e} .ch.ko{border-color:var(--ko);box-shadow:inset 0 0 0 1.5px var(--ko)}
+.ret{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.ret div{font-size:14px;line-height:1.45} .ret b{font-weight:600}
+.ret .ok{color:var(--ok)} .ret .mid{color:#a5730f} .ret .ko{color:var(--ko)}
+
+/* Fiches (panneau) */
+.sheet{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center;background:rgba(35,30,23,.35);animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.sheet .pane{background:var(--bg);width:100%;max-width:520px;max-height:90vh;overflow:auto;border-radius:20px 20px 0 0;padding:12px 22px calc(28px + env(safe-area-inset-bottom));animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px)}}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 10px}
+.ftop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:8px 12px;font-size:14px;line-height:1.45}
+.kv dt{color:var(--muted)} .kv dd{margin:0}
+.dots{display:inline-flex;gap:5px;vertical-align:middle}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--acc)}
+.savez{border-top:2px solid var(--acc);padding-top:12px;margin-top:24px}
+.savez .eyebrow{color:var(--acc);font-weight:600}
+.savez p{margin:6px 0 0;line-height:1.5}
+.accord{padding:12px 14px;border-radius:12px;background:var(--surf);font-size:14px;line-height:1.45}
+.accord b{display:block;font-weight:600;margin-bottom:2px}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:13px}
+.chain span{padding:6px 10px;border-radius:10px;background:var(--surf);border:1px solid var(--line)}
+.chain span.hi{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+.chain em{font-style:normal;color:var(--muted)}
+
+/* Cours et schémas */
+.schema{background:var(--tint);border-radius:16px;padding:18px 12px;margin-top:16px}
+.flow{display:flex;flex-direction:column;align-items:center;gap:4px}
+.node{padding:9px 14px;border:1px solid #e6d5b8;border-radius:10px;background:#fff;font-size:13.5px;text-align:center;max-width:290px;line-height:1.35}
+.node.hi{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+.arrow{color:var(--muted);font-size:15px;line-height:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px} .grid2 .node{max-width:none}
+.ess{padding-left:18px;margin:0;display:flex;flex-direction:column;gap:9px;line-height:1.5;font-size:15px}
+.cnav{position:sticky;bottom:0;background:var(--bg);display:flex;gap:8px;padding:12px 0 calc(12px + env(safe-area-inset-bottom));margin-top:20px;border-top:1px solid var(--line)}
+.cnav .btn{flex:1}
+.pdots{display:flex;gap:6px;justify-content:center;margin-top:14px}.pdots i{width:6px;height:6px;border-radius:50%;background:var(--line)}.pdots i.on{background:var(--acc);width:18px;border-radius:3px}
+.hero{display:flex;justify-content:center;margin:10px 0 4px}
+
+/* Carnet */
+.form{display:flex;flex-direction:column;gap:18px;margin-top:8px}
+.form .lbl{display:block;font-size:13px;color:var(--muted);margin-bottom:8px}
+.range{width:100%;accent-color:var(--acc)}
+.rg{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:2px}
+.tri3{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:8px;font-size:14px}
+.tri3 .seg{margin:0}
+.stars{display:flex;gap:4px}
+.stars button{width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:var(--s0b)}
+.stars button.on{color:var(--acc)}
+.stars.small{gap:1px;color:var(--acc);font-size:13px;letter-spacing:1px}
+.profil{background:var(--tint);border-radius:16px;padding:16px 18px;margin-top:14px;font-size:14px;line-height:1.5}
+.credits{font-size:13px;line-height:1.5;color:var(--muted)} .credits div{padding:8px 0;border-top:1px solid var(--line)} .credits a{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ========== ACCUEIL (premier lancement) et COURS ========== -->
+<section id="cours" class="hidden">
+  <div class="ghead"><button class="x" id="cQuit" aria-label="Fermer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="bar"><i id="cBar"></i></div><span class="n" id="cN"></span></div>
+  <div id="cPage"></div>
+</section>
+
+<!-- ========== CARTE ========== -->
+<section id="carte">
+  <div id="fv">
+    <div class="eyebrow">Du lait à l'assiette</div>
+    <h1>Tyroquest</h1>
+    <div class="prog"><div class="bar"><i id="fvBar"></i></div><span id="fvCount"></span></div>
+    <div class="map" id="frMap"></div>
+    <div class="legend"><span><i style="background:#c9bca6"></i>À découvrir</span><span><i style="background:var(--s1)"></i>Vu</span><span><i style="background:var(--s2)"></i>En cours</span><span><i style="background:var(--s3)"></i>Maîtrisé</span></div>
+    <div id="regList"></div>
+  </div>
+  <div id="rv" class="hidden">
+    <button class="back" id="rvBack"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>France</button>
+    <div class="eyebrow">Bassin fromager</div>
+    <h1 id="rvTitle"></h1>
+    <p class="lead" id="rvAcc"></p>
+    <div class="prog"><div class="bar"><i id="rvBar"></i></div><span id="rvCount"></span></div>
+    <div class="map" id="rvMap"></div>
+    <div class="section-t">Les fromages</div>
+    <div class="list" id="rvList"></div>
+    <p class="muted" id="rvAussi" style="font-size:13px;line-height:1.5;margin:14px 0 0"></p>
+  </div>
+</section>
+
+<!-- ========== APPRENDRE ========== -->
+<section id="apprendre" class="hidden">
+  <div class="eyebrow">Les six blocs</div>
+  <h1>Apprendre</h1>
+  <div class="list" id="blocs" style="margin-top:18px"></div>
+  <div class="section-t">Les familles</div>
+  <p class="muted" style="font-size:14px;line-height:1.5;margin:-2px 0 12px">La façon dont le fromage est fabriqué le range dans une famille. Elle annonce sa texture, sa force et ses arômes.</p>
+  <div class="list" id="famList"></div>
+</section>
+
+<!-- ========== JEUX ========== -->
+<section id="jeux" class="hidden">
+  <div class="eyebrow">Joue librement</div>
+  <h1>Jeux</h1>
+  <div class="seg" id="jeuReg" style="margin-top:16px"></div>
+  <div class="list" id="modes"></div>
+</section>
+
+<!-- ========== CARNET ========== -->
+<section id="carnet" class="hidden">
+  <div class="eyebrow">Ce que tu aimes</div>
+  <h1>Carnet</h1>
+  <button class="cta" id="newDeg"><span><b>Noter une dégustation</b><small>1 à 2 minutes, au resto ou chez toi</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <div id="profil"></div>
+  <div class="section-t">Mes dégustations <span id="degN"></span></div>
+  <div class="list" id="degList"></div>
+  <div class="section-t">Sauvegarde</div>
+  <p class="muted" style="font-size:14px;line-height:1.5;margin:-2px 0 12px">Tout reste sur cet appareil. Exporte un fichier pour le garder ou le passer sur un autre appareil.</p>
+  <div style="display:flex;gap:8px"><button class="btn ghost small" id="exportBtn" style="flex:1">Exporter (JSON)</button><button class="btn ghost small" id="importBtn" style="flex:1">Importer</button></div>
+  <input type="file" id="importFile" accept="application/json,.json" class="hidden">
+  <div class="section-t">À propos</div>
+  <button class="row" id="aboutBtn"><span><b>Crédits et sources</b><small>Photos, données officielles, polices</small></span></button>
+</section>
+
+<!-- ========== PARTIE ========== -->
+<section id="game" class="hidden">
+  <div class="ghead"><button class="x" id="quit" aria-label="Quitter la partie"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="bar"><i id="gBar"></i></div><span class="n" id="gN"></span></div>
+  <div id="q"></div>
+</section>
+
+<!-- ========== FIN ========== -->
+<section id="end" class="hidden"></section>
+
+</div>
+
+<nav class="tabs" id="tabs"><div class="in">
+  <button data-t="carte" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Carte</button>
+  <button data-t="apprendre"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7M8 11h5"/></svg>Apprendre</button>
+  <button data-t="jeux"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 15l9-11 9 11z"/><circle cx="9" cy="12" r="1.2"/><circle cx="14" cy="10" r="1"/><circle cx="13" cy="13.5" r=".8"/><path d="M3 15v4h18v-4"/></svg>Jeux</button>
+  <button data-t="carnet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v16H8a2 2 0 0 1-2-2z"/><path d="M6 17a2 2 0 0 1 2-2h11M10 7h6M10 10.5h4"/></svg>Carnet</button>
+</div></nav>
+
+<div id="sheet" class="sheet hidden"><div class="pane" id="pane"></div></div>
+
+<script>/*LIBS*/</script>
+<script>/*DATA*/</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const rnd = a => a[Math.floor(Math.random()*a.length)];
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a; };
+const esc = s => String(s??'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cap = s => s ? s[0].toUpperCase()+s.slice(1) : s;
+const lc = s => s ? s[0].toLowerCase()+s.slice(1) : s;
+function toast(t){ const d=document.createElement('div'); d.className='toast'; d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),2400); }
+
+/* --- Reconnaissance tolérante des réponses écrites (reprise d'Oenoquest) --- */
+function norm(s){
+  return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')
+    .replace(/œ/g,'oe').replace(/æ/g,'ae').replace(/[’'`´\-–_.,()\/]/g,' ')
+    .replace(/^\s*(le|la|les|l)\s+/,'').replace(/\bsaint\b/g,'st').replace(/\s+/g,' ').trim();
+}
+function lev(a,b){
+  if(a===b) return 0; const m=a.length,n=b.length; if(!m) return n; if(!n) return m;
+  let p=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){ const c=[i]; for(let j=1;j<=n;j++) c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); p=c; }
+  return p[n];
+}
+const tol = n => n<=4?0 : n<=7?1 : n<=11?2 : 3;
+function judge(input, pool, targetKey){
+  const n = norm(input); if(!n) return {ok:false, empty:true};
+  let best={d:1e9}, bestOther={d:1e9};
+  for(const e of pool) for(const a of e.al){
+    const d = a===n ? 0 : (Math.abs(a.length-n.length)>3 ? 99 : lev(a,n));
+    if(e.key===targetKey){ if(d<best.d) best={d,e}; } else if(d<bestOther.d) bestOther={d,e};
+  }
+  if(best.d===0) return {ok:true};
+  if(bestOther.d===0) return {ok:false, other:bestOther.e.label};
+  if(best.d<=tol(n.length) && best.d<bestOther.d) return {ok:true};
+  if(bestOther.d<=tol(n.length)) return {ok:false, other:bestOther.e.label};
+  return {ok:false};
+}
+function suggest(input, pool, k=5){
+  const n=norm(input); if(!n) return [];
+  return pool.filter(e=>e.al.some(a=>a.startsWith(n)) || (n.length>=3 && e.al.some(a=>a.includes(n)))).slice(0,k);
+}
+
+/* =================== DONNÉES =================== */
+const REGIONS=DB.regions, FAMS=DB.familles, FROS=DB.fromages, AROMES=DB.aromes, COURS=DB.cours, CHARIOT=DB.chariot;
+const RBY=Object.fromEntries(REGIONS.map(r=>[r.id,r])), FBY=Object.fromEntries(FAMS.map(f=>[f.id,f]));
+const XBY=Object.fromEntries(FROS.map(f=>[f.id,f])), ABY=Object.fromEntries(AROMES.map(a=>[a.id,a]));
+const FRO_POOL=FROS.map(f=>({key:f.id, label:f.nom, al:[...new Set([f.nom, f.nom.replace(/^(bleu|fourme) d[e’']\s?/i,'')].map(norm))]}));
+const DEPS=topojson.feature(DB.ftopo, DB.ftopo.objects.france).features;
+const fromagesOf = r => FROS.filter(f=>r==='Tout'||f.region===r);
+const LAIT={vache:'Vache', chevre:'Chèvre', brebis:'Brebis', bufflonne:'Bufflonne'};
+const CAILLAGE={presure:'Présure', lactique:'Lactique'};
+const CROUTE={naturelle:'Naturelle', fleurie:'Fleurie', lavee:'Lavée', aucune:'Pas de croûte', cendree:'Cendrée'};
+const INT=['','Très doux','Doux','Moyen','Fort','Très fort'];
+const hasImg = (f, v) => !!(IMAGES[f.id] && IMAGES[f.id][v]);
+const moisTxt = a => { if(!a) return 'Pas d’affinage'; const t=m=>m<1?Math.round(m*30)+' jours':m===1?'1 mois':(Math.round(m*10)/10).toString().replace('.',',')+' mois'; return a[0]===a[1]?t(a[0]):`De ${t(a[0])} à ${t(a[1])}`; };
+const laitTxt = f => f.lait.map(l=>LAIT[l]).join(', ');
+
+/* =================== MAÎTRISE (reprise d'Oenoquest) =================== */
+// Chaque notion (f: fromage, ch: scénario du chariot) a sa fiche de révision : maîtrise s de 0 à 100,
+// intervalle iv en jours, prochaine révision due, dernière réponse last, réponses n, oublis lap.
+// Une bonne réponse allonge l'intervalle, une erreur le raccourcit et remet la notion en révision.
+const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset()*60000)/864e5);
+const scoreOf = iv => iv>0 ? Math.round(100*(1-Math.exp(-(iv+1)/9))) : 5;
+const MASTER = 70;
+const PALIERS = ['Reconnaître','Restituer'];
+const recall = (r, t=today()) => r && r.iv ? Math.pow(0.9, Math.max(0, t-r.last)/r.iv) : 0;
+
+/* =================== SAUVEGARDE =================== */
+const KEY='tyroquest';
+const fresh = s => Object.assign({k:{}, opt:{}, ema:0.8, carnet:[]}, s||{});
+let S = fresh();
+try{ S = fresh(JSON.parse(localStorage.getItem(KEY)||'null')); }catch(e){}
+let saveWarned=false;
+const save = ()=>{ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ if(!saveWarned){ saveWarned=true; toast('Sauvegarde impossible sur ce navigateur'); } } };
+
+const seen = k => !!S.k[k];
+const score = k => S.k[k] ? S.k[k].s : 0;
+const palierDe = k => score(k)<25 ? 1 : 2;
+function credit(k, ok){
+  const t=today(), r=S.k[k] || (S.k[k]={s:0, iv:0, due:t, last:t, n:0, lap:0});
+  const el=Math.max(0, t-r.last), R=recall(r, t);
+  if(ok){ if(!r.iv) r.iv=1; else if(el>0) r.iv=Math.max(r.iv+1, Math.round(el*(1.8+1.2*(1-R)))); r.due=t+r.iv; }
+  else { if(r.n) r.lap++; r.iv=Math.floor(r.iv*0.4); r.due=t; }
+  r.s=scoreOf(r.iv); r.last=t; r.n++;
+  S.ema=(S.ema??0.8)*0.9+(ok?0.1:0);
+}
+const stage = k => !S.k[k] ? 0 : S.k[k].s>=MASTER ? 3 : S.k[k].s>=25 ? 2 : 1;
+const mastered = k => score(k)>=MASTER;
+function nextTxt(k){ const r=S.k[k]; if(!r) return ''; const d=r.due-today(); return d<=0?'à réviser aujourd’hui':d===1?'prochaine révision demain':`prochaine révision dans ${d} jours`; }
+// Tirage : environ 60 % de révisions échues (les plus fragiles d'abord), 30 % de nouveautés, 10 % de notions difficiles
+function pickW(list, keyOf, n, near){
+  const t=today(), due=[], neu=[], hard=[], rest=[];
+  for(const x of list){ const r=S.k[keyOf(x)]; if(!r) neu.push(x); else if(r.due<=t) due.push(x); else if(r.s<25 || r.lap>1) hard.push(x); else rest.push(x); }
+  const fragile=(a,b)=>recall(S.k[keyOf(a)])-recall(S.k[keyOf(b)]);
+  due.sort(fragile); rest.sort(fragile);
+  const nf = near ? [...shuffle(neu.filter(near)), ...shuffle(neu.filter(x=>!near(x)))] : shuffle(neu);
+  const share=Math.min(.5, Math.max(.1, .3+((S.ema??.8)-.8)*1.5));
+  const nFresh=Math.round(n*share), nHard=Math.max(n>=5?1:0, Math.round(n*.1)), nDue=Math.max(0, n-nFresh-nHard);
+  const out=new Set(), take=(arr,k)=>{ for(const x of arr){ if(k<=0 || out.size>=n) break; if(!out.has(x)){ out.add(x); k--; } } };
+  take(due, nDue); take(nf, nFresh); take(hard.length?shuffle(hard):[...nf].reverse(), nHard);
+  for(const arr of [due, nf, rest, hard]) take(arr, n-out.size);
+  return shuffle([...out]);
+}
+
+/* =================== DESSINS =================== */
+// Un pictogramme de part de fromage par famille : couleur de croûte, de pâte, et ce qui la distingue (veines, trous, cendre…)
+const LOOK = {
+  'fraiche':           {rind:'#fbf8f1', paste:'#fffdf7', edge:'#e9e1d1'},
+  'croute-fleurie':    {rind:'#fbf6ea', paste:'#f6e7b8', edge:'#e3d7bd', fuzz:true},
+  'croute-lavee':      {rind:'#dd9341', paste:'#f5e0a6', edge:'#c47b2c'},
+  'persillee':         {rind:'#e9dfc6', paste:'#f4ecd4', edge:'#d2c39e', veins:true},
+  'pressee-non-cuite': {rind:'#c9a26a', paste:'#f2dc9a', edge:'#ad864f', holes:'small'},
+  'pressee-cuite':     {rind:'#b98a4b', paste:'#f0cf7c', edge:'#9c7136', holes:'big'},
+  'filee':             {rind:'#fdfbf5', paste:'#fffdf8', edge:'#e4dccb', ball:true},
+  'chevre':            {rind:'#dcd6cb', paste:'#fbf8f0', edge:'#b9b1a3', ash:true},
+  'fondu':             {rind:'#e7d9b6', paste:'#f6e4a4', edge:'#cdb680', pot:true},
+};
+function picto(fam, size=44, special){
+  const L=LOOK[fam]||LOOK['pressee-non-cuite'];
+  if(L.pot) return `<svg viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true"><path d="M14 24h36l-3 28a4 4 0 0 1-4 4H21a4 4 0 0 1-4-4z" fill="#fff" stroke="${L.edge}" stroke-width="1.5"/><ellipse cx="32" cy="24" rx="18" ry="5" fill="${L.paste}" stroke="${L.edge}" stroke-width="1.5"/><path d="M26 22c3 3 9 3 12 0" stroke="${L.edge}" fill="none" stroke-width="1.2"/></svg>`;
+  if(L.ball) return `<svg viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true"><circle cx="32" cy="36" r="18" fill="${L.paste}" stroke="${L.edge}" stroke-width="1.5"/><path d="M22 30c4-4 14-5 20 0M20 38c6-3 18-3 24 1" stroke="${L.edge}" fill="none" stroke-width="1.2"/></svg>`;
+  // Une part : face avant (pâte), dessus, croûte arrière
+  let s=`<svg viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true">`;
+  s+=`<path d="M8 30 L50 18 L56 22 L56 44 L8 52 Z" fill="${L.rind}" stroke="${L.edge}" stroke-width="1.4" stroke-linejoin="round"/>`;
+  s+=`<path d="M8 30 L50 18 L56 22 L14 34 Z" fill="${L.paste}" stroke="${L.edge}" stroke-width="1.2" stroke-linejoin="round" opacity=".9"/>`;
+  s+=`<path d="M8 30 L14 34 L14 54 L8 52 Z" fill="${L.rind}" stroke="${L.edge}" stroke-width="1.2" stroke-linejoin="round"/>`;
+  s+=`<path d="M14 34 L56 22 L56 44 L14 54 Z" fill="${L.paste}" stroke="${L.edge}" stroke-width="1.4" stroke-linejoin="round"/>`;
+  if(L.fuzz) s+=`<path d="M14 34 L56 22 M14 54 L56 44" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
+  if(L.ash) s+=`<path d="M14 34 L56 22 M14 54 L56 44 M56 22 L56 44" stroke="#8d877c" stroke-width="2.2" stroke-linecap="round"/>`;
+  if(L.veins) s+=`<path d="M20 42c4-3 6 2 10-1s5-6 9-4M24 49c3-2 7 0 9-3s6-3 9-5M36 32c2 2 4 1 6-1M44 40c2-1 4 1 6-1" stroke="#5f7a86" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+  if(L.holes==='small') s+=`<circle cx="26" cy="44" r="1.3" fill="${L.edge}"/><circle cx="40" cy="38" r="1.1" fill="${L.edge}"/><circle cx="46" cy="44" r="1" fill="${L.edge}"/>`;
+  if(L.holes==='big') s+=`<circle cx="25" cy="44" r="2.6" fill="${L.edge}" opacity=".7"/><circle cx="40" cy="36" r="2.1" fill="${L.edge}" opacity=".7"/><circle cx="46" cy="44" r="1.6" fill="${L.edge}" opacity=".7"/>`;
+  if(special==='raie') s+=`<path d="M14 44 L56 33" stroke="#2d2a26" stroke-width="1.6"/>`;
+  return s+'</svg>';
+}
+const special = f => f.id==='morbier' ? 'raie' : null;
+const thumbHtml = (f, v='entier') => hasImg(f, v) ? `<img class="thumb" src="${IMAGES[f.id][v]}" alt="">` : hasImg(f, v==='entier'?'coupe':'entier') ? `<img class="thumb" src="${IMAGES[f.id][v==='entier'?'coupe':'entier']}" alt="">` : `<span class="thumb">${picto(f.famille, 44, special(f))}</span>`;
+const labelChip = f => f.label ? `<span class="chip ${f.label.toLowerCase()}">${f.label}</span>` : '<span class="chip line">Sans AOP ni IGP</span>';
+const dots = (n, max=5) => `<span class="dots">${Array.from({length:max},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</span>`;
+
+/* =================== CARTES =================== */
+const W=360;
+// Carte de France : départements en fond, ceux des bassins du prototype teintés, un point par fromage coloré selon la maîtrise
+function drawMap(el, {feats, focus, points, labels, tapRegion, tapPoint}){
+  const fc={type:'FeatureCollection', features:focus||feats};
+  const b0=d3.geoPath(d3.geoMercator().fitWidth(W-24, fc)).bounds(fc);
+  const h=Math.max(220, Math.min(460, Math.ceil(b0[1][1]-b0[0][1])+28));
+  const proj=d3.geoMercator().fitExtent([[12,14],[W-12,h-14]], fc), path=d3.geoPath(proj);
+  const onDep={}; for(const r of REGIONS) for(const d of r.deps) onDep[d]=r.id;
+  let s=`<svg viewBox="0 0 ${W} ${h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Carte">`;
+  for(const f of feats){ const d=path(f); if(!d) continue; const r=onDep[f.id]; s+=`<path class="dep${r?' on':''}${r&&tapRegion?' tap':''}" ${r?`data-r="${r}"`:''} d="${d}"/>`; }
+  const boxes=[];
+  for(const p of points){ const [x,y]=proj([p.f.coords[1], p.f.coords[0]]); p.x=x; p.y=y; boxes.push({x0:x-6,x1:x+6,y0:y-6,y1:y+6}); }
+  for(const p of points) s+=`<circle class="pt l${stage('f:'+p.f.id)}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r||6}" data-f="${p.f.id}"/>`;
+  // Étiquettes placées à droite, à gauche, dessus ou dessous, sans chevauchement
+  for(const l of labels||[]){
+    const lw=l.w, H=l.h, cands=[[l.x+10, l.y-H/2], [l.x-10-lw, l.y-H/2], [l.x-lw/2, l.y+9], [l.x-lw/2, l.y-9-H], [l.x+10, l.y-H+2], [l.x+10, l.y-2], [l.x-10-lw, l.y-2], [l.x-10-lw, l.y-H+2]];
+    const fits=([bx,by])=>bx>=2 && bx+lw<=W-2 && by>=2 && by+H<=h-2, free=([bx,by])=>!boxes.some(o=>bx<o.x1 && bx+lw>o.x0 && by<o.y1 && by+H>o.y0);
+    if(l.pref==='haut') cands.unshift([l.x-l.w*0.7, l.y-9-H]); if(l.pref==='gauche') cands.unshift([l.x-30-lw, l.y-H/2]);
+    const [bx,by]=cands.find(c=>fits(c)&&free(c)) || cands.find(fits) || cands[0];
+    boxes.push({x0:bx, x1:bx+lw, y0:by, y1:by+H});
+    s+=l.svg(bx, by);
+  }
+  s+='</svg>';
+  el.innerHTML=s;
+  el.querySelector('svg').onclick=e=>{ const p=e.target.closest('[data-f]'); if(p && tapPoint) return tapPoint(p.dataset.f); const r=e.target.closest('[data-r]'); if(r && tapRegion) tapRegion(r.dataset.r); };
+  return {proj, path, h};
+}
+const depsOf = r => DEPS.filter(d=>RBY[r].deps.includes(d.id));
+
+/* =================== NAVIGATION =================== */
+let tab='carte', regionOpen=null;
+const SECTIONS=['carte','apprendre','jeux','carnet','game','end','cours'];
+function show(id){ for(const s of SECTIONS) $(s).classList.toggle('hidden', s!==id); $('tabs').classList.toggle('hidden', id==='game'||id==='cours'); window.scrollTo(0,0); }
+function goTab(t){ tab=t; [...$('tabs').querySelectorAll('button')].forEach(b=>b.classList.toggle('on', b.dataset.t===t)); show(t); renderAll(); }
+$('tabs').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) goTab(b.dataset.t); });
+function renderAll(){ ({carte:renderCarte, apprendre:renderApprendre, jeux:renderJeux, carnet:renderCarnet})[tab](); }
+
+/* --- Carte : France, puis bassin --- */
+function renderCarte(){
+  $('fv').classList.toggle('hidden', !!regionOpen); $('rv').classList.toggle('hidden', !regionOpen);
+  if(regionOpen) return renderRegion();
+  const n=FROS.filter(f=>mastered('f:'+f.id)).length;
+  $('fvBar').style.width=(100*n/FROS.length)+'%'; $('fvCount').textContent=`${n} / ${FROS.length} fromages maîtrisés`;
+  const pts=FROS.map(f=>({f, r:4}));
+  // Un premier tracé donne la projection ; les étiquettes de bassin se placent ensuite autour de leur centre
+  const m=drawMap($('frMap'), {feats:DEPS, points:pts});
+  const labs=REGIONS.map(r=>{ const fs=fromagesOf(r.id), [x,y]=m.proj(d3.geoCentroid({type:'FeatureCollection', features:depsOf(r.id)})), sub=`${fs.filter(f=>mastered('f:'+f.id)).length} / ${fs.length} maîtrisés`;
+    const jura=r.id==='jura'; // le Jura est au bord est : son étiquette va au-dessus, celle de l'Auvergne à gauche
+    return {pref:jura?'haut':'gauche', x, y:jura?y-26:y, w:Math.max(r.nom.length*7, sub.length*5.6)+4, h:28, svg:(bx,by)=>`<g data-r="${r.id}"><text class="rn" x="${bx+2}" y="${by+12}">${esc(r.nom)}</text><text class="rs" x="${bx+2}" y="${by+25}">${sub}</text></g>`}; });
+  drawMap($('frMap'), {feats:DEPS, points:pts, labels:labs, tapRegion:id=>{ regionOpen=id; renderCarte(); }, tapPoint:id=>ficheFromage(XBY[id])});
+  $('regList').innerHTML=`<div class="section-t">Les bassins du prototype</div><div class="list">${REGIONS.map(r=>{ const fs=fromagesOf(r.id), k=fs.filter(f=>mastered('f:'+f.id)).length;
+    return `<button class="row" data-r="${r.id}"><span><b>${esc(r.nom)}</b><small>${fs.length} fromages · ${esc(fs.slice(0,4).map(f=>f.nom).join(', '))}…</small></span><span class="mini"><i style="width:${100*k/fs.length}%"></i></span></button>`; }).join('')}</div>
+    <p class="muted" style="font-size:13px;line-height:1.5;margin:14px 0 0">Les autres régions, la Suisse et l’Italie arriveront dans les prochaines versions.</p>`;
+}
+$('regList').addEventListener('click', e=>{ const b=e.target.closest('[data-r]'); if(b){ regionOpen=b.dataset.r; renderCarte(); } });
+function renderRegion(){
+  const r=RBY[regionOpen], fs=fromagesOf(r.id), n=fs.filter(f=>mastered('f:'+f.id)).length;
+  $('rvTitle').textContent=r.nom; $('rvAcc').textContent=r.accroche;
+  $('rvBar').style.width=(100*n/fs.length)+'%'; $('rvCount').textContent=`${n} / ${fs.length} fromages maîtrisés`;
+  const focus=depsOf(r.id), pts=fs.map(f=>({f, r:6.5}));
+  const tmp=drawMap($('rvMap'), {feats:DEPS, focus, points:pts});
+  const labs=pts.map(p=>{ const [x,y]=tmp.proj([p.f.coords[1], p.f.coords[0]]); return {x, y, w:p.f.nom.length*6.2+4, h:14, svg:(bx,by)=>`<text class="pl" data-f="${p.f.id}" x="${bx+2}" y="${by+11}">${esc(p.f.nom)}</text>`}; });
+  drawMap($('rvMap'), {feats:DEPS, focus, points:pts, labels:labs, tapPoint:id=>ficheFromage(XBY[id])});
+  $('rvList').innerHTML=fs.map(f=>rowFromage(f)).join('');
+  $('rvAussi').textContent = r.aussi && r.aussi.length ? `Aussi dans ce bassin, à venir : ${r.aussi.join(', ')}.` : '';
+}
+const rowFromage = f => `<button class="row" data-f="${f.id}"><span class="l">${thumbHtml(f)}<span><b>${esc(f.nom)}</b><small>${esc(FBY[f.famille].nom)} · ${esc(laitTxt(f).toLowerCase())}${f.label?' · '+f.label:''}</small></span></span><span class="mini"><i style="width:${score('f:'+f.id)}%"></i></span></button>`;
+$('rvList').addEventListener('click', e=>{ const b=e.target.closest('[data-f]'); if(b) ficheFromage(XBY[b.dataset.f]); });
+$('rvBack').onclick=()=>{ regionOpen=null; renderCarte(); };
+
+/* --- Apprendre : les six blocs --- */
+const BLOCS=[
+  {id:'fab', t:'Fabrication : du lait à l’assiette', d:'Le parcours d’accueil, en 5 pages : lait, caillage, caillé, affinage, familles', on:true},
+  {id:'laits', t:'Les laits', d:'Vache, chèvre, brebis, bufflonne ; alpage, lait d’été et d’hiver'},
+  {id:'fam', t:'Les familles', d:'Les neuf familles, juste en dessous', on:true},
+  {id:'geo', t:'Géographie et labels', d:'AOP, IGP, fermier, lait cru ; les bassins sur la carte'},
+  {id:'deg', t:'Dégustation', d:'Voir, toucher, sentir, goûter'},
+  {id:'pra', t:'En pratique', d:'Plateau, chariot, saisons, découpe, accords avec le vin'},
+];
+const ICB='<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7M8 11h5"/>';
+function renderApprendre(){
+  const lu=COURS.filter(p=>(S.opt.coursVu||{})[p.id]).length;
+  $('blocs').innerHTML=BLOCS.map((b,i)=>`<button class="mode${b.on?(i===0?' tint':''):' soon'}" data-b="${b.id}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICB}</svg><span><b>${i+1}. ${b.t}</b><small>${b.on?b.d+(b.id==='fab'?` · ${lu} / ${COURS.length} pages lues`:''):'Bientôt · '+b.d}</small></span></button>`).join('');
+  $('famList').innerHTML=FAMS.map(f=>{ const xs=FROS.filter(x=>x.famille===f.id); return `<button class="row" data-fa="${f.id}"><span class="l"><span class="thumb">${picto(f.id)}</span><span><b>${esc(f.nom)}</b><small>${esc(f.court)}${xs.length?' · '+xs.length+' dans le jeu':''}</small></span></span></button>`; }).join('');
+}
+$('blocs').addEventListener('click', e=>{ const b=e.target.closest('[data-b]'); if(!b) return; if(b.dataset.b==='fab') openCours(0); else if(b.dataset.b==='fam') $('famList').scrollIntoView({behavior:'smooth'}); else toast('Ce bloc arrive dans une prochaine version'); });
+$('famList').addEventListener('click', e=>{ const b=e.target.closest('[data-fa]'); if(b) ficheFamille(FBY[b.dataset.fa]); });
+
+/* --- Le cours « Du lait à l'assiette » (et parcours d'accueil) --- */
+let coursK=0, coursFrom='apprendre';
+function schemaHtml(p){
+  const lab=t=>{ const hi=t.startsWith('*'); return `<div class="node${hi?' hi':''}">${esc(hi?t.slice(1):t)}</div>`; };
+  if(p.schemaType==='choix') return `<div class="schema"><div class="grid2">${p.schema.map(lab).join('')}</div></div>`;
+  return `<div class="schema"><div class="flow">${p.schema.map(lab).join('<div class="arrow">↓</div>')}</div></div>`;
+}
+function openCours(k){ if(currentView()!=='cours') coursFrom=tab; coursK=k; show('cours'); renderCours(); }
+const currentView = () => SECTIONS.find(s=>!$(s).classList.contains('hidden'));
+function closeCours(){ if(!S.opt.accueil){ S.opt.accueil=1; save(); } goTab(coursFrom||'carte'); }
+function renderCours(){
+  const N=COURS.length, last=coursK>=N; // la dernière page : « C'est parti »
+  $('cBar').style.width=(100*Math.min(coursK+1,N)/N)+'%'; $('cN').textContent=last?'':`${coursK+1} / ${N}`;
+  if(last){
+    $('cPage').innerHTML=`<div class="hero">${picto('pressee-cuite', 120)}</div><div class="eyebrow" style="text-align:center">Tu as le fil</div><h1 style="text-align:center;margin-top:6px">À toi de jouer</h1>
+    <p class="lead" style="text-align:center">Tout est ouvert : la carte des fromages, les familles, les jeux et ton carnet de dégustation. Rien à débloquer, joue dans l’ordre que tu veux.</p>
+    <div class="list" style="margin-top:22px"><button class="btn" data-go="carte">Voir la carte des fromages</button><button class="btn ghost" data-go="jeux">Aller aux jeux</button></div>`;
+    return;
+  }
+  const p=COURS[coursK]; (S.opt.coursVu=S.opt.coursVu||{})[p.id]=1; save();
+  $('cPage').innerHTML=`<div class="eyebrow">Du lait à l’assiette · ${esc(p.sous)}</div><h1 style="margin-top:6px">${esc(p.titre)}</h1>${schemaHtml(p)}
+    <div class="section-t">L’essentiel</div><ul class="ess">${p.essentiel.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+    <div class="savez"><div class="eyebrow">Le saviez-vous ?</div><p>${esc(p.anecdote)}</p></div>
+    ${p.fromages.length?`<div class="section-t">Pour voir</div><div class="chips">${p.fromages.map(id=>`<button class="chip" data-ff="${id}">${esc(XBY[id].nom)}</button>`).join('')}</div>`:''}
+    <div class="pdots">${COURS.map((_,i)=>`<i class="${i===coursK?'on':''}"></i>`).join('')}</div>
+    <div class="cnav"><button class="btn ghost" id="cPrev"${coursK===0?' disabled':''}>Précédent</button><button class="btn" id="cNext">${coursK===N-1?'Terminer':'Suivant'}</button></div>`;
+  $('cPrev').onclick=()=>{ if(coursK>0){ coursK--; renderCours(); window.scrollTo(0,0); } };
+  $('cNext').onclick=()=>{ coursK++; renderCours(); window.scrollTo(0,0); };
+}
+$('cPage').addEventListener('click', e=>{ const f=e.target.closest('[data-ff]'); if(f) return ficheFromage(XBY[f.dataset.ff]); const g=e.target.closest('[data-go]'); if(g){ S.opt.accueil=1; save(); goTab(g.dataset.go); } });
+$('cQuit').onclick=closeCours;
+let tx=null, ty=null;
+$('cours').addEventListener('touchstart', e=>{ tx=e.touches[0].clientX; ty=e.touches[0].clientY; }, {passive:true});
+$('cours').addEventListener('touchend', e=>{ if(tx===null) return; const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty; tx=null;
+  if(Math.abs(dx)<60 || Math.abs(dx)<1.5*Math.abs(dy)) return;
+  if(dx<0 && coursK<COURS.length){ coursK++; renderCours(); } else if(dx>0 && coursK>0){ coursK--; renderCours(); } }, {passive:true});
+
+/* =================== FICHES =================== */
+let sheetOpen=false, onSheetClose=null;
+function openSheet(html){ $('pane').innerHTML='<div class="grab"></div>'+html; $('sheet').classList.remove('hidden'); $('pane').scrollTop=0; sheetOpen=true; }
+function closeSheet(){ $('sheet').classList.add('hidden'); sheetOpen=false; if(onSheetClose){ const f=onSheetClose; onSheetClose=null; f(); } }
+$('sheet').addEventListener('click', e=>{
+  if(e.target===$('sheet') || e.target.closest('.close')) return closeSheet();
+  const f=e.target.closest('[data-ff]'); if(f) return ficheFromage(XBY[f.dataset.ff]);
+  const a=e.target.closest('[data-fa]'); if(a) return ficheFamille(FBY[a.dataset.fa]);
+  const v=e.target.closest('[data-pv]'); if(v){ const ph=$('pane').querySelector('.photo img'); if(ph){ ph.src=IMAGES[v.dataset.f][v.dataset.pv]; $('pane').querySelectorAll('[data-pv]').forEach(b=>b.classList.toggle('on', b===v)); $('pane').querySelector('.photo .tag').textContent=v.dataset.pv==='entier'?'Entier':'En coupe'; } return; }
+  const d=e.target.closest('[data-deg]'); if(d){ closeSheet(); return formDeg(null, d.dataset.deg); }
+});
+const closeBtn = '<button class="close back" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Fermer</button>';
+const mastChip = k => `<span class="chip" title="${esc(nextTxt(k))}">${['À découvrir','Vu','En cours','Maîtrisé'][stage(k)]}${seen(k)?' · '+score(k)+' / 100':''}</span>`;
+function photoBlock(f){
+  if(!hasImg(f,'entier') && !hasImg(f,'coupe')) return `<div class="photo" style="margin-top:12px">${picto(f.famille, 150, special(f))}<span class="tag">Photo à venir</span></div>`;
+  const v=hasImg(f,'entier')?'entier':'coupe', both=hasImg(f,'entier')&&hasImg(f,'coupe');
+  return `<div class="photo" style="margin-top:12px"><img src="${IMAGES[f.id][v]}" alt="${esc(f.nom)}"><span class="tag">${v==='entier'?'Entier':'En coupe'}</span></div>
+    ${both?`<div class="seg" style="margin:10px 0 0"><button class="on" data-pv="entier" data-f="${f.id}">Entier</button><button data-pv="coupe" data-f="${f.id}">En coupe</button></div>`:''}`;
+}
+function ficheFromage(f){
+  const fam=FBY[f.famille], k='f:'+f.id, notes=S.carnet.filter(d=>d.fromage===f.id);
+  openSheet(`<div class="ftop">${closeBtn}${mastChip(k)}</div>
+  <div class="eyebrow" style="margin-top:6px">${esc(RBY[f.region].nom)} · ${esc(f.zone||'')}</div>
+  <h2 style="font-size:32px;margin-top:4px">${esc(f.nom)}</h2>
+  <div class="chips" style="margin-top:10px">${labelChip(f)}<button class="chip" data-fa="${fam.id}">${esc(fam.nom)}</button><span class="chip line">${esc(laitTxt(f))}</span></div>
+  ${photoBlock(f)}
+  <div class="section-t">Du lait à l’assiette</div>
+  <div class="chain"><span>${esc(laitTxt(f))} · ${esc(f.lait_traitement)}</span><em>→</em><span>Caillage : ${esc(lc(CAILLAGE[f.caillage]||f.caillage))}</span><em>→</em><span class="hi">${esc(fam.nom)}</span><em>→</em><span>${esc(moisTxt(f.affinage_mois))}</span></div>
+  <div class="section-t">Dans l’assiette</div>
+  <dl class="kv"><dt>Intensité</dt><dd>${dots(f.intensite)} <span class="muted" style="font-size:13px">${INT[f.intensite]}</span></dd>
+  <dt>Texture</dt><dd>${esc(f.texture)}</dd>
+  <dt>Arômes</dt><dd>${f.aromes.map(a=>esc(ABY[a].nom)).join(', ')}</dd>
+  <dt>Croûte</dt><dd>${esc(CROUTE[f.croute]||f.croute)}</dd>
+  <dt>Forme</dt><dd>${esc(f.forme)}</dd>
+  <dt>Saison</dt><dd>${esc(f.saison)}</dd></dl>
+  ${f.accords.length?`<div class="section-t">Avec un vin</div><div class="list">${f.accords.map(a=>`<div class="accord"><b>${esc(a.vin)}</b>${esc(a.pourquoi)}</div>`).join('')}</div>`:''}
+  <div class="savez"><div class="eyebrow">Le saviez-vous ?</div><p>${esc(f.anecdote)}</p></div>
+  ${f.pieges.length?`<div class="section-t">À ne pas confondre avec</div><div class="chips">${f.pieges.map(p=>`<button class="chip" data-ff="${p}">${esc(XBY[p].nom)}</button>`).join('')}</div>`:''}
+  <div class="section-t">Mon carnet</div>
+  ${notes.length?`<p style="margin:0 0 10px;font-size:14px">Dégusté ${notes.length} fois · ta note moyenne : <b>${(notes.reduce((s,d)=>s+d.note,0)/notes.length).toFixed(1).replace('.',',')} / 5</b></p>`:''}
+  <button class="btn ghost small" data-deg="${f.id}">Noter une dégustation</button>`);
+}
+function ficheFamille(fa){
+  const xs=FROS.filter(x=>x.famille===fa.id), inGame=new Map(FROS.map(x=>[norm(x.nom), x]));
+  openSheet(`<div class="ftop">${closeBtn}<span class="chip line">Famille</span></div>
+  <div class="hero">${picto(fa.id, 110)}</div>
+  <h2 style="font-size:30px;text-align:center">${esc(fa.nom)}</h2>
+  <p class="lead" style="text-align:center">${esc(fa.court)}</p>
+  <div class="schema"><div class="flow">${fa.procede.map(t=>{ const hi=t.startsWith('*'); return `<div class="node${hi?' hi':''}">${esc(hi?t.slice(1):t)}</div>`; }).join('<div class="arrow">↓</div>')}</div></div>
+  <p style="line-height:1.55;margin:16px 0 0">${esc(fa.fabrique)}</p>
+  <dl class="kv" style="margin-top:16px"><dt>Texture</dt><dd>${esc(fa.texture)}</dd><dt>Goût</dt><dd>${esc(fa.gout)}</dd></dl>
+  <div class="section-t">Exemples</div>
+  <div class="chips">${fa.exemples.map(n=>{ const x=inGame.get(norm(n)); return x?`<button class="chip" data-ff="${x.id}">${esc(n)}</button>`:`<span class="chip line">${esc(n)}</span>`; }).join('')}${xs.filter(x=>!fa.exemples.some(n=>norm(n)===norm(x.nom))).map(x=>`<button class="chip" data-ff="${x.id}">${esc(x.nom)}</button>`).join('')}</div>
+  <div class="savez"><div class="eyebrow">Le saviez-vous ?</div><p>${esc(fa.anecdote)}</p></div>`);
+}
+function ficheAbout(){
+  const cr=DB.credits;
+  openSheet(`<div class="ftop">${closeBtn}<span class="chip line">Version ${esc(VERSION)}</span></div>
+  <h2 style="margin-top:8px">Crédits et sources</h2>
+  <div class="section-t">Photos des fromages</div>
+  <div class="credits">${cr.length?cr.map(c=>`<div><b style="color:var(--ink)">${esc(c.fichier)}</b><br>${c.source==='generee'?'Image générée, vérifiée sur une photo de référence':`${esc(c.auteur)} · ${esc(c.licence)} · <a href="${esc(c.url)}" target="_blank" rel="noopener">source</a>`}</div>`).join(''):'<div>Les photos arrivent : en attendant, chaque fromage est dessiné par un pictogramme de sa famille.</div>'}</div>
+  <div class="section-t">Données</div>
+  <div class="credits"><div>Labels AOP et IGP et familles : référentiel officiel des produits sous SIQO de l’INAO (data.gouv.fr, Licence Ouverte), extraction du 31 décembre 2025.</div><div>Contours des départements : france-geojson, d’après les données de l’IGN (Licence Ouverte).</div></div>
+  <div class="section-t">Polices</div>
+  <div class="credits"><div>Fraunces et Inter, sous licence SIL Open Font License 1.1.</div></div>`);
+}
+$('aboutBtn').onclick=ficheAbout;
+
+/* =================== JEUX =================== */
+const ICON = {
+  qui:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/><path d="M12 6.5v1.8M12 10v.1"/>',
+  reco:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/><path d="M8 5l1.5-2h5L16 5"/>',
+  tri:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 17h6M17 14v6"/>',
+  chariot:'<path d="M3 4h2l2 11h11l2-7H7"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',
+};
+const MODES=[
+  {id:'qui', t:'Qui suis-je ?', d:'Les indices arrivent un par un : lait, croûte, région, forme… Moins tu en utilises, plus tu marques.'},
+  {id:'reco', t:'Reconnais-le', d:'Une photo, quatre noms. Comme sur un plateau.'},
+  {id:'tri', t:'Le tri', d:'Glisse chaque fromage dans sa famille ou son bassin.'},
+  {id:'chariot', t:'Le chariot du resto', d:'Six fromages, une consigne : choisis, puis lis le retour argumenté.'},
+];
+let jeuReg = S.opt.jeuReg || 'Tout';
+function renderJeux(){
+  $('jeuReg').innerHTML=[{id:'Tout', nom:'Tout'}, ...REGIONS].map(r=>`<button data-r="${r.id}" class="${r.id===jeuReg?'on':''}">${esc(r.nom)}</button>`).join('');
+  const nImg=FROS.filter(f=>hasImg(f,'entier')||hasImg(f,'coupe')).length;
+  $('modes').innerHTML=MODES.map(m=>`<div class="modewrap"><button class="mode" data-m="${m.id}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[m.id]}</svg><span><b>${m.t}</b><small>${m.d}${m.id==='reco'&&nImg<4?' Les photos arrivent : pour l’instant, il manque des images.':''}</small></span></button>
+    ${m.id==='reco'?`<div class="opt-line"><button class="chip${S.opt.recoDur?' on':''}" id="recoDur">Difficile : la coupe seule</button></div>`:''}
+    ${m.id==='tri'?`<div class="opt-line"><button class="chip${(S.opt.triAxe||'famille')==='famille'?' on':''}" data-axe="famille">Par famille</button><button class="chip${S.opt.triAxe==='region'?' on':''}" data-axe="region">Par bassin</button></div>`:''}</div>`).join('');
+}
+$('jeuReg').addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; jeuReg=b.dataset.r; S.opt.jeuReg=jeuReg; save(); renderJeux(); });
+$('modes').addEventListener('click', e=>{
+  if(e.target.closest('#recoDur')){ S.opt.recoDur=!S.opt.recoDur; save(); return renderJeux(); }
+  const a=e.target.closest('[data-axe]'); if(a){ S.opt.triAxe=a.dataset.axe; save(); return renderJeux(); }
+  const b=e.target.closest('[data-m]'); if(b) start(b.dataset.m, jeuReg);
+});
+
+/* --- Partie --- */
+let G=null, timer=null;
+const TOTALS={qui:5, reco:6, tri:8, chariot:3};
+function plan(mode, reg){
+  const fs=fromagesOf(reg);
+  const near=f=>FROS.some(x=>x.famille===f.famille && seen('f:'+x.id));
+  if(mode==='qui') return pickW(fs, f=>'f:'+f.id, Math.min(TOTALS.qui, fs.length), near).map(f=>({k:'qui', f}));
+  if(mode==='reco'){ const v=S.opt.recoDur?'coupe':null, L=FROS.filter(f=>(reg==='Tout'||f.region===reg) && (v?hasImg(f,v):hasImg(f,'entier')||hasImg(f,'coupe')));
+    if(L.length<2) return []; return pickW(L, f=>'f:'+f.id, Math.min(TOTALS.reco, L.length), near).map(f=>({k:'reco', f, hard:!!v})); }
+  if(mode==='tri'){ const axe=reg!=='Tout'&&S.opt.triAxe==='region'?'famille':(S.opt.triAxe||'famille'), L=pickW(fs, f=>'f:'+f.id, Math.min(TOTALS.tri, fs.length), near);
+    const bins = axe==='region' ? REGIONS.map(r=>({id:r.id, nom:r.nom})) : [...new Set([...L.map(f=>f.famille), ...shuffle(FAMS.map(x=>x.id).filter(x=>!L.some(f=>f.famille===x))).slice(0, Math.max(0, 4-new Set(L.map(f=>f.famille)).size))])].map(id=>({id, nom:FBY[id].nom, court:FBY[id].court}));
+    return L.map(f=>({k:'tri', f, axe, bins})); }
+  if(mode==='chariot'){ const L=CHARIOT.filter(s=>reg==='Tout'||s.fromages.some(id=>XBY[id].region===reg)); return pickW(L, s=>'ch:'+s.id, Math.min(TOTALS.chariot, L.length)).map(s=>({k:'chariot', s})); }
+  return [];
+}
+function start(mode, reg){
+  reg=reg||'Tout';
+  const qs=plan(mode, reg);
+  if(!qs.length){ toast(mode==='reco'?'Pas encore assez de photos pour ce jeu':'Rien à jouer ici pour l’instant'); return; }
+  G={mode, reg, qs, i:0, score:0, ok:0, seen:[]};
+  show('game'); next();
+}
+function next(){
+  clearTimeout(timer);
+  if(G.i>=G.qs.length) return finish();
+  const q=G.qs[G.i]; $('gBar').style.width=(100*G.i/G.qs.length)+'%'; $('gN').textContent=`${G.i+1} / ${G.qs.length}`;
+  window.scrollTo(0,0);
+  ({qui:askQui, reco:askReco, tri:askTri, chariot:askChariot})[q.k](q);
+}
+function meet(id){ if(!G.seen.includes(id)) G.seen.push(id); }
+function verdict(root, ok, title, text, fiche, auto){
+  G.i++; if(ok) G.ok++; save();
+  const div=document.createElement('div'); div.className='fb';
+  div.innerHTML=`<div class="v ${ok?'ok':'ko'}">${esc(title)}</div>${text?`<p>${text}</p>`:''}<div class="acts">${fiche?'<button class="btn ghost small" data-f>Voir la fiche</button>':''}<button class="btn small" data-n>${G.i>=G.qs.length?'Terminer':'Suivant'}</button></div>`;
+  root.appendChild(div); div.scrollIntoView({behavior:'smooth', block:'nearest'});
+  div.querySelector('[data-n]').onclick=next;
+  if(fiche) div.querySelector('[data-f]').onclick=()=>{ clearTimeout(timer); fiche(); };
+  if(auto) timer=setTimeout(()=>{ if(!sheetOpen) next(); }, 2200);
+}
+const optsHtml = (labels, attr) => `<span class="ans-t">Ta réponse</span><div class="opts">${labels.map((t,i)=>`<button class="opt" ${attr}="${i}"><i>${'ABCDEFGH'[i]}</i><span>${esc(t)}</span></button>`).join('')}</div>`;
+const tagP = p => `<span style="color:var(--acc)">Palier ${p} · ${PALIERS[p-1]}</span>`;
+// Trois propositions de plus pour une question à 4 choix : d'abord les pièges, puis la même famille, puis le même bassin
+function leurres(f, n=3, ok=x=>true){
+  const L=[], add=xs=>{ for(const x of shuffle(xs)) if(L.length<n && x!==f && !L.includes(x) && ok(x)) L.push(x); };
+  add(f.pieges.map(id=>XBY[id])); add(FROS.filter(x=>x.famille===f.famille)); add(FROS.filter(x=>x.region===f.region)); add(FROS);
+  return L;
+}
+
+/* --- Qui suis-je ? --- */
+// Palier 1 : indices et quatre propositions. Palier 2 (dès 25 / 100) : indices et réponse écrite, tolérante aux fautes.
+function askQui(q){
+  const f=q.f, p=palierDe('f:'+f.id); let shown=1, done=false;
+  const props = p===1 ? shuffle([f, ...leurres(f)]) : null, rates=new Set();
+  const pts=()=>Math.max(10, 60-shown*10);
+  const render=()=>{
+    $('q').innerHTML=`<div class="eyebrow qk">Qui suis-je ? · ${seen('f:'+f.id)?tagP(p):'Fromage'}</div><h2>Trouve le fromage avec le moins d’indices possible</h2>
+    <div class="stem"><ol class="clues">${f.indices.slice(0,shown).map((t,i)=>`<li><span>${i+1}</span>${esc(t)}</li>`).join('')}${shown<f.indices.length&&!done?`<li class="lock">Indice ${shown+1} · −10 points<button class="btn ghost small" id="reveal">Révéler</button></li>`:''}</ol></div>
+    ${props ? `<span class="ans-t">Ta réponse</span><div class="opts" id="quiOpts">${props.map((x,i)=>`<button class="opt${rates.has(i)?' ko':''}${done&&x===f?' ok':''}" data-i="${i}"${rates.has(i)||done?' disabled':''}><i>${'ABCD'[i]}</i><span>${esc(x.nom)}</span></button>`).join('')}</div>`
+      : `<div class="field"><label for="ans" class="ans-t">Ta réponse</label><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nom du fromage"><div class="sugg" id="sugg"></div></div>`}
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span style="font-size:14px"><b>${pts()}</b> <span class="muted">points en jeu</span></span><span style="display:flex;gap:8px"><button class="btn ghost small" id="pass">Je ne sais pas</button>${props?'':'<button class="btn small" id="go">Valider</button>'}</span></div>`;
+    if($('reveal')) $('reveal').onclick=()=>{ shown++; render(); };
+    $('pass').onclick=()=>end(false);
+    if(done){ $('pass').disabled=true; if($('ans')) $('ans').disabled=true; if($('go')) $('go').disabled=true; return; }
+    if(props){ $('quiOpts').onclick=e=>{ const b=e.target.closest('.opt'); if(!b||b.disabled||done) return; const i=+b.dataset.i;
+      if(props[i]===f) return end(true);
+      rates.add(i); if(shown<f.indices.length){ shown++; render(); toast(`Ce n’est pas le ${lc(props[i].nom)} : un indice de plus`); } else end(false); }; return; }
+    const inp=$('ans');
+    inp.oninput=()=>{ $('sugg').innerHTML=suggest(inp.value, FRO_POOL).map(e=>`<button class="chip" data-s="${esc(e.label)}">${esc(e.label)}</button>`).join(''); };
+    $('sugg').onclick=e=>{ const b=e.target.closest('[data-s]'); if(b){ inp.value=b.dataset.s; submit(); } };
+    inp.onkeydown=e=>{ if(e.key==='Enter') submit(); };
+    $('go').onclick=submit;
+  };
+  const end=ok=>{ done=true; render(); credit('f:'+f.id, ok); meet(f.id); if(ok) G.score+=pts();
+    verdict($('q'), ok, ok?`Oui, c’est le ${lc(f.nom)} !`:`C’était le ${lc(f.nom)}.`, `${esc(FBY[f.famille].nom)} · ${esc(RBY[f.region].nom)}${f.label?' · '+f.label:''}.`, ()=>ficheFromage(f), false); };
+  const submit=()=>{ if(done) return; const r=judge($('ans').value, FRO_POOL, f.id); if(r.empty) return;
+    if(r.ok) return end(true);
+    if(shown<f.indices.length){ shown++; render(); toast(r.other?`Ce n’est pas le ${r.other.toLowerCase()} : un indice de plus`:'Raté : un indice de plus'); }
+    else end(false); };
+  render();
+}
+
+/* --- Reconnais-le --- */
+// Normal : la photo du fromage entier (ou la coupe s'il n'y a qu'elle) ; difficile : la coupe seule, comme sur un plateau
+function askReco(q){
+  const f=q.f, v=q.hard?'coupe':(hasImg(f,'entier')?'entier':'coupe');
+  const props=shuffle([f, ...leurres(f, 3, x=>hasImg(x,'entier')||hasImg(x,'coupe'))]);
+  $('q').innerHTML=`<div class="eyebrow qk">Reconnais-le${q.hard?' · difficile':''}</div><h2>Quel est ce fromage ?</h2>
+    <div class="photo" style="margin-top:14px"><img src="${IMAGES[f.id][v]}" alt="Fromage à reconnaître"><span class="tag">${v==='entier'?'Entier':'En coupe'}</span></div>
+    ${optsHtml(props.map(x=>x.nom), 'data-i')}`;
+  $('q').querySelector('.opts').onclick=ev=>{ const o=ev.target.closest('.opt'); if(!o||o.disabled) return;
+    const good=props.indexOf(f), ok=+o.dataset.i===good;
+    $('q').querySelectorAll('.opt').forEach(x=>{ x.disabled=true; if(+x.dataset.i===good) x.classList.add('ok'); else if(x===o) x.classList.add('ko'); });
+    credit('f:'+f.id, ok); meet(f.id); if(ok) G.score+=q.hard?20:10;
+    const other=v==='entier'?'coupe':'entier';
+    if(hasImg(f, other)) $('q').querySelector('.photo').insertAdjacentHTML('afterend', `<div class="photo" style="margin-top:8px"><img src="${IMAGES[f.id][other]}" alt=""><span class="tag">${other==='entier'?'Entier':'En coupe'}</span></div>`);
+    verdict($('q'), ok, ok?'Bien vu !':`C’était le ${lc(f.nom)}.`, `${esc(f.forme)}. ${esc(FBY[f.famille].nom)}.`, ()=>ficheFromage(f), false); };
+}
+
+/* --- Le tri : glisser la carte du fromage dans le bon bac (ou toucher le bac) --- */
+function askTri(q){
+  const f=q.f, good=q.axe==='region'?f.region:f.famille;
+  $('q').innerHTML=`<div class="eyebrow qk">Le tri · ${q.axe==='region'?'par bassin':'par famille'}</div><h2>${q.axe==='region'?'D’où vient ce fromage ?':'Dans quelle famille ranger ce fromage ?'}</h2>
+    <p class="muted" style="font-size:14px;margin:6px 0 0">Fais glisser la carte dans le bon bac, ou touche le bac.</p>
+    <div class="tricard" id="tc">${thumbHtml(f)}<span><b>${esc(f.nom)}</b><br><span class="muted" style="font-size:13px">${esc(f.forme)}</span></span></div>
+    <span class="ans-t">Les bacs</span><div class="bins">${q.bins.map(b=>`<button class="bin" data-b="${b.id}">${esc(b.nom)}${b.court?`<small>${esc(b.court)}</small>`:''}</button>`).join('')}</div>`;
+  let done=false;
+  const answer=id=>{ if(done) return; done=true;
+    const ok=id===good;
+    $('q').querySelectorAll('.bin').forEach(b=>{ b.disabled=true; if(b.dataset.b===good) b.classList.add('ok'); else if(b.dataset.b===id) b.classList.add('ko'); });
+    credit('f:'+f.id, ok); meet(f.id); if(ok) G.score+=10;
+    const why = q.axe==='region' ? `${esc(f.nom)} : ${esc(f.zone)}.` : `${esc(f.nom)} : ${esc(lc(FBY[f.famille].court))}. ${esc(f.texture)}.`;
+    verdict($('q'), ok, ok?'Bien rangé !':`Non : ${q.axe==='region'?RBY[good].nom:lc(FBY[good].nom)}.`, why, ()=>ficheFromage(f), ok); };
+  $('q').querySelector('.bins').onclick=e=>{ const b=e.target.closest('[data-b]'); if(b) answer(b.dataset.b); };
+  // Glisser-déposer au doigt ou à la souris
+  const tc=$('tc'); let drag=null, sx=0, sy=0, over=null;
+  const binAt=(x,y)=>{ const el=document.elementFromPoint(x,y); return el && el.closest('.bin'); };
+  tc.addEventListener('pointerdown', e=>{ if(done) return; sx=e.clientX; sy=e.clientY; tc.setPointerCapture(e.pointerId);
+    const r=tc.getBoundingClientRect(); drag={dx:e.clientX-r.left, dy:e.clientY-r.top, w:r.width, el:null}; });
+  tc.addEventListener('pointermove', e=>{ if(!drag) return;
+    if(!drag.el){ if(Math.hypot(e.clientX-sx, e.clientY-sy)<6) return; drag.el=tc.cloneNode(true); drag.el.removeAttribute('id'); drag.el.classList.add('drag'); drag.el.style.width=drag.w+'px'; document.body.appendChild(drag.el); tc.classList.add('ghost'); }
+    drag.el.style.left=(e.clientX-drag.dx)+'px'; drag.el.style.top=(e.clientY-drag.dy)+'px';
+    const b=binAt(e.clientX, e.clientY); if(over!==b){ if(over) over.classList.remove('over'); over=b; if(b) b.classList.add('over'); } });
+  const up=e=>{ if(!drag) return; const moved=!!drag.el; if(drag.el) drag.el.remove(); tc.classList.remove('ghost'); drag=null; if(over){ over.classList.remove('over'); }
+    const b=moved && binAt(e.clientX, e.clientY); over=null; if(b) answer(b.dataset.b); };
+  tc.addEventListener('pointerup', up); tc.addEventListener('pointercancel', up);
+}
+
+/* --- Le chariot du resto --- */
+function askChariot(q){
+  const s=q.s, picked=new Set();
+  $('q').innerHTML=`<div class="eyebrow qk">Le chariot du resto · ${esc(s.titre)}</div>
+    <div class="stem"><p style="margin:0 0 8px;line-height:1.5;color:var(--muted);font-size:14px">${esc(s.contexte)}</p><h2>${esc(s.consigne)}</h2></div>
+    <span class="ans-t">Sur le chariot</span>
+    <div class="cart">${s.fromages.map(id=>{ const f=XBY[id]; return `<button class="ch" data-c="${id}"><span class="tick">✓</span>${thumbHtml(f, 'coupe')}<b>${esc(f.nom)}</b><small>${esc(FBY[f.famille].nom)}</small></button>`; }).join('')}</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px"><span class="muted" style="font-size:14px" id="chN">0 / ${s.n} choisi${s.n>1?'s':''}</span><button class="btn small" id="chGo" disabled>Valider</button></div>`;
+  let done=false;
+  $('q').querySelector('.cart').onclick=e=>{ const b=e.target.closest('[data-c]'); if(!b||done) return; const id=b.dataset.c;
+    if(picked.has(id)) picked.delete(id); else { if(picked.size>=s.n){ if(s.n===1){ picked.clear(); } else return toast(`${s.n} fromages au plus`); } picked.add(id); }
+    $('q').querySelectorAll('.ch').forEach(x=>x.classList.toggle('on', picked.has(x.dataset.c)));
+    $('chN').textContent=`${picked.size} / ${s.n} choisi${s.n>1?'s':''}`; $('chGo').disabled=picked.size!==s.n; };
+  $('chGo').onclick=()=>{ if(done||picked.size!==s.n) return; done=true;
+    const sel=[...picked].map(id=>XBY[id]); let pts=0, lines=[];
+    if(s.type==='varie'){
+      const fams=new Set(sel.map(f=>f.famille)), ord=[...sel].sort((a,b)=>a.intensite-b.intensite);
+      pts = fams.size===sel.length ? 2*sel.length : fams.size===1 ? 0 : sel.length;
+      lines.push(fams.size===sel.length ? `<div class="ok"><b>Trois familles différentes</b> : ${sel.map(f=>esc(lc(FBY[f.famille].nom))).join(', ')}. Bel équilibre.</div>`
+        : `<div class="${fams.size===1?'ko':'mid'}"><b>${fams.size===1?'Une seule famille':'Deux fromages de la même famille'}</b> : ${sel.map(f=>`${esc(f.nom)} (${esc(lc(FBY[f.famille].nom))})`).join(', ')}.</div>`);
+      lines.push(`<div><b>Dans quel ordre ?</b> Du plus doux au plus fort : ${ord.map(f=>`${esc(f.nom)} ${dots(f.intensite)}`).join(' → ')}.</div>`);
+    } else {
+      for(const f of sel){ const c = s.ok.includes(f.id) ? 'ok' : (s.mid||{})[f.id] ? 'mid' : 'ko'; pts += c==='ok'?2:c==='mid'?1:0;
+        const why = c==='ok' ? (s.pourquoi||{})[f.id] || okWhy(s, f) : c==='mid' ? s.mid[f.id] : s.ko[f.id];
+        lines.push(`<div class="${c}"><b>${esc(f.nom)}</b> : ${esc(lc(why))}</div>`); }
+    }
+    const max=2*s.n, ok=pts>=max*0.75; $('chGo').closest('div').classList.add('hidden');
+    $('q').querySelectorAll('.ch').forEach(x=>{ x.disabled=true; x.classList.remove('on'); const id=x.dataset.c;
+      if(s.type==='regle'){ if(s.ok.includes(id)) x.classList.add('ok'); else if(picked.has(id)) x.classList.add((s.mid||{})[id]?'mid':'ko'); }
+      else if(picked.has(id)) x.classList.add(ok?'ok':'mid'); });
+    credit('ch:'+s.id, ok); for(const f of sel) meet(f.id); G.score+=pts*10;
+    verdict($('q'), ok, ok?'Bon choix !':pts?'Pas mal, mais…':'Pas cette fois', `<span class="ret">${lines.join('')}</span><span style="display:block;margin-top:10px">${esc(s.bilan)}</span>`, null, false); };
+}
+const okWhy = (s, f) => s.id==='doux' ? `doux (${lc(INT[f.intensite])}) : ${lc(f.texture)}.` : f.accords[0] ? f.accords[0].pourquoi : 'bon choix.';
+
+function finish(){
+  $('gBar').style.width='100%';
+  const o=S.opt; o.parties=(o.parties||0)+1; save();
+  const title=MODES.find(m=>m.id===G.mode).t;
+  $('end').innerHTML=`<div class="eyebrow">${esc(title)}</div><div class="end-score">${G.score}</div><p class="muted" style="margin:0">points · ${G.ok} bonne${G.ok>1?'s':''} réponse${G.ok>1?'s':''} sur ${G.qs.length}</p>
+  ${G.seen.length?`<div class="section-t">Rencontrés pendant la partie</div><div class="chips">${G.seen.map(id=>`<button class="chip" data-ff="${id}"><span class="dot" style="background:${stage('f:'+id)?'var(--s'+stage('f:'+id)+')':'#c9bca6'}"></span>${esc(XBY[id].nom)}</button>`).join('')}</div>`:''}
+  <div style="display:flex;flex-direction:column;gap:8px;margin-top:28px"><button class="btn" id="again">Rejouer</button><button class="btn ghost" id="home">Retour aux jeux</button></div>`;
+  show('end');
+  $('end').onclick=e=>{ const x=e.target.closest('[data-ff]'); if(x) ficheFromage(XBY[x.dataset.ff]); };
+  $('again').onclick=()=>start(G.mode, G.reg); $('home').onclick=()=>goTab('jeux');
+}
+$('quit').onclick=()=>{ clearTimeout(timer); save(); goTab(tab==='carte'?'carte':'jeux'); };
+
+/* =================== CARNET DE DÉGUSTATION =================== */
+// Une fiche : fromage (du corpus ou libre), contexte, texture, intensité, arômes, sel / acidité / amertume, note de 1 à 5, note libre
+const NIV=['Peu','Moyen','Marqué'];
+const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const dateTxt = t => new Date(t).toLocaleDateString('fr-FR', {day:'numeric', month:'long', year:'numeric'});
+const nomDeg = d => d.fromage ? XBY[d.fromage].nom : (d.nom||'Fromage');
+function formDeg(id, fromage){
+  const d0 = id ? S.carnet.find(x=>x.id===id) : null;
+  const d = d0 ? JSON.parse(JSON.stringify(d0)) : {id:uid(), date:Date.now(), fromage:fromage||'', nom:'', lieu:'', avec:'', texture:50, cristaux:false, intensite:3, aromes:[], sel:1, acidite:1, amertume:0, note:0, texte:''};
+  const pick3 = (k, lab) => `<div class="tri3"><span>${lab}</span><div class="seg" data-k="${k}">${NIV.map((n,i)=>`<button type="button" data-v="${i}" class="${d[k]===i?'on':''}">${n}</button>`).join('')}</div></div>`;
+  openSheet(`<div class="ftop">${closeBtn}${d0?'<button class="back" id="dDel" style="color:var(--ko)">Supprimer</button>':''}</div>
+  <h2 style="margin-top:6px">${d0?'Modifier la dégustation':'Nouvelle dégustation'}</h2>
+  <div class="form">
+    <div class="field"><label class="lbl" for="dFro">Le fromage</label><select id="dFro"><option value="">Autre (saisie libre)</option>${REGIONS.map(r=>`<optgroup label="${esc(r.nom)}">${fromagesOf(r.id).map(f=>`<option value="${f.id}"${d.fromage===f.id?' selected':''}>${esc(f.nom)}</option>`).join('')}</optgroup>`).join('')}</select>
+      <input id="dNom" placeholder="Nom du fromage" style="margin-top:8px" value="${esc(d.nom)}"><p class="muted" id="dInfo" style="font-size:13px;margin:8px 0 0"></p></div>
+    <div class="field"><span class="lbl">Le contexte (facultatif)</span><input id="dLieu" placeholder="Lieu, fromager" value="${esc(d.lieu)}"><input id="dAvec" placeholder="Avec quoi (vin, pain…)" style="margin-top:8px" value="${esc(d.avec)}"></div>
+    <div><span class="lbl">La texture</span><input type="range" class="range" id="dTex" min="0" max="100" value="${d.texture}"><div class="rg"><span>Coulant</span><span>Souple</span><span>Ferme</span></div>
+      <div style="margin-top:8px"><button type="button" class="chip${d.cristaux?' on':''}" id="dCri">Cristaux</button></div></div>
+    <div><span class="lbl">L’intensité</span><input type="range" class="range" id="dInt" min="1" max="5" step="1" value="${d.intensite}"><div class="rg"><span>Doux</span><span>Moyen</span><span>Puissant</span></div></div>
+    <div><span class="lbl">Les arômes</span><div class="chips" id="dAro">${AROMES.map(a=>`<button type="button" class="chip${d.aromes.includes(a.id)?' on':''}" data-a="${a.id}" title="${esc(a.ex)}">${esc(a.nom)}</button>`).join('')}</div></div>
+    <div style="display:flex;flex-direction:column;gap:8px">${pick3('sel','Sel')}${pick3('acidite','Acidité')}${pick3('amertume','Amertume')}</div>
+    <div><span class="lbl">J’aime</span><div class="stars" id="dNote">${[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" class="${n<=d.note?'on':''}" aria-label="${n} sur 5"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></button>`).join('')}</div></div>
+    <div class="field"><label class="lbl" for="dTxt">Note libre (facultatif)</label><textarea id="dTxt" rows="3">${esc(d.texte)}</textarea></div>
+    <button class="btn" id="dSave">Enregistrer</button>
+  </div>`);
+  const info=()=>{ const f=XBY[$('dFro').value]; $('dNom').classList.toggle('hidden', !!f); $('dInfo').textContent = f ? `${FBY[f.famille].nom} · ${laitTxt(f).toLowerCase()} · ${RBY[f.region].nom}${f.label?' · '+f.label:''}` : ''; };
+  info(); $('dFro').onchange=info;
+  $('dCri').onclick=()=>{ d.cristaux=!d.cristaux; $('dCri').classList.toggle('on', d.cristaux); };
+  $('dAro').onclick=e=>{ const b=e.target.closest('[data-a]'); if(!b) return; const a=b.dataset.a; d.aromes=d.aromes.includes(a)?d.aromes.filter(x=>x!==a):[...d.aromes, a]; b.classList.toggle('on'); };
+  $('pane').querySelectorAll('.tri3 .seg').forEach(sg=>sg.onclick=e=>{ const b=e.target.closest('[data-v]'); if(!b) return; d[sg.dataset.k]=+b.dataset.v; sg.querySelectorAll('button').forEach(x=>x.classList.toggle('on', x===b)); });
+  $('dNote').onclick=e=>{ const b=e.target.closest('[data-n]'); if(!b) return; d.note=+b.dataset.n; $('dNote').querySelectorAll('button').forEach(x=>x.classList.toggle('on', +x.dataset.n<=d.note)); };
+  $('dSave').onclick=()=>{
+    d.fromage=$('dFro').value; d.nom=d.fromage?'':$('dNom').value.trim(); d.lieu=$('dLieu').value.trim(); d.avec=$('dAvec').value.trim();
+    d.texture=+$('dTex').value; d.intensite=+$('dInt').value; d.texte=$('dTxt').value.trim();
+    if(!d.fromage && !d.nom) return toast('Choisis ou écris le nom du fromage');
+    if(!d.note) return toast('Donne une note de 1 à 5 : c’est le plus important');
+    const i=S.carnet.findIndex(x=>x.id===d.id); if(i>=0) S.carnet[i]=d; else S.carnet.unshift(d);
+    save(); closeSheet(); toast('Dégustation enregistrée'); if(tab==='carnet') renderCarnet(); };
+  if($('dDel')) $('dDel').onclick=()=>{ if(!confirm('Supprimer cette dégustation ?')) return; S.carnet=S.carnet.filter(x=>x.id!==d.id); save(); closeSheet(); renderCarnet(); };
+}
+// Le profil de goût apparaît après dix dégustations notées : familles et arômes les mieux notés
+const PROFIL_MIN=10;
+function profilHtml(){
+  const L=S.carnet.filter(d=>d.note), n=L.length;
+  if(n<PROFIL_MIN) return `<div class="profil"><div class="eyebrow">Ton profil de goût</div><p style="margin:6px 0 0">Il apparaîtra après ${PROFIL_MIN} dégustations notées. Encore ${PROFIL_MIN-n}.</p><div class="bar" style="margin-top:10px;height:6px"><i style="width:${100*n/PROFIL_MIN}%"></i></div></div>`;
+  const moy=(xs)=>xs.reduce((s,d)=>s+d.note,0)/xs.length, avg=moy(L);
+  const par=(keyOf)=>{ const m={}; for(const d of L) for(const k of [].concat(keyOf(d)||[])) (m[k]=m[k]||[]).push(d); return Object.entries(m).filter(([,xs])=>xs.length>=2).map(([k,xs])=>({k, m:moy(xs), n:xs.length})).sort((a,b)=>b.m-a.m); };
+  const fam=par(d=>d.fromage?XBY[d.fromage].famille:null), aro=par(d=>d.aromes), int=par(d=>d.intensite>=4?'fort':d.intensite<=2?'doux':'moyen');
+  const best=fam[0], worst=fam.length>1?fam[fam.length-1]:null;
+  let t=`Ta note moyenne est de ${avg.toFixed(1).replace('.',',')} / 5.`;
+  if(best) t+=` Tu notes mieux les ${FBY[best.k].pluriel} (${best.m.toFixed(1).replace('.',',')})`+(worst&&worst.m<best.m?`, et tu es moins à l’aise avec les ${FBY[worst.k].pluriel} (${worst.m.toFixed(1).replace('.',',')}).`:'.');
+  if(aro[0]) t+=` Les arômes que tu préfères : ${aro.slice(0,2).map(a=>lc(ABY[a.k].nom)).join(' et ')}.`;
+  if(int[0]) t+=` Côté intensité, tu préfères les fromages ${int[0].k}s.`;
+  return `<div class="profil"><div class="eyebrow">Ton profil de goût · ${n} dégustations</div><p style="margin:6px 0 0">${esc(t)}</p></div>`;
+}
+function renderCarnet(){
+  $('profil').innerHTML=profilHtml();
+  $('degN').textContent=S.carnet.length?`· ${S.carnet.length}`:'';
+  $('degList').innerHTML = S.carnet.length ? S.carnet.map(d=>{ const f=XBY[d.fromage];
+    return `<button class="row" data-d="${d.id}"><span class="l">${f?thumbHtml(f,'coupe'):`<span class="thumb">${picto('pressee-non-cuite')}</span>`}<span><b>${esc(nomDeg(d))}</b><small>${dateTxt(d.date)}${d.lieu?' · '+esc(d.lieu):''}</small></span></span><span class="stars small">${'★'.repeat(d.note)}<span style="color:var(--s0b)">${'★'.repeat(5-d.note)}</span></span></button>`; }).join('')
+    : '<p class="muted" style="margin:0;font-size:14px;line-height:1.5">Pas encore de dégustation. Au prochain plateau, note ce que tu goûtes : c’est comme ça que tu découvriras ce que tu aimes.</p>';
+}
+$('degList').addEventListener('click', e=>{ const b=e.target.closest('[data-d]'); if(b) formDeg(b.dataset.d); });
+$('newDeg').onclick=()=>formDeg(null);
+// Export et import : un fichier JSON avec le carnet et la progression
+$('exportBtn').onclick=()=>{
+  const data={app:'tyroquest', version:VERSION, exporte:new Date().toISOString(), carnet:S.carnet, progression:{k:S.k, opt:S.opt, ema:S.ema}};
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type:'application/json'}));
+  a.download=`tyroquest-carnet-${new Date().toISOString().slice(0,10)}.json`; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  toast('Fichier exporté');
+};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{
+  const file=e.target.files[0]; e.target.value=''; if(!file) return;
+  try{
+    const data=JSON.parse(await file.text());
+    if(data.app!=='tyroquest' || !Array.isArray(data.carnet)) throw new Error('format');
+    const ids=new Set(S.carnet.map(d=>d.id)), neufs=data.carnet.filter(d=>d && d.id && !ids.has(d.id));
+    S.carnet=[...S.carnet, ...neufs].sort((a,b)=>b.date-a.date);
+    let msg=`${neufs.length} dégustation${neufs.length>1?'s':''} ajoutée${neufs.length>1?'s':''}`;
+    if(data.progression && data.progression.k && confirm('Le fichier contient aussi une progression dans les jeux. Remplacer la progression de cet appareil par celle du fichier ?')){ S.k=data.progression.k; S.opt=Object.assign({}, S.opt, data.progression.opt||{}); S.ema=data.progression.ema??S.ema; msg+=', progression reprise'; }
+    save(); renderCarnet(); toast(msg);
+  }catch(err){ toast('Ce fichier n’est pas un export de Tyroquest'); }
+};
+
+/* =================== DÉMARRAGE =================== */
+if(!S.opt.accueil){ coursFrom='carte'; coursK=0; show('cours'); renderCours(); }
+else renderCarte();
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# Images candidates téléchargées (non retenues)
+assets/images/candidats/*
+!assets/images/candidats/.gitkeep
+
+# Système
+.DS_Store
+Thumbs.db
+
+# Outils
+node_modules/
+tests/shots/

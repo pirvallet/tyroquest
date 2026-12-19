@@ -1,0 +1,23 @@
+{
+  "name": "tyroquest",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tyroquest — apprendre le fromage, du lait à l'assiette",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node tests/smoke.js",
+    "images:candidats": "node scripts/images-candidats.js",
+    "images:integrer": "node scripts/images-integrer.js"
+  },
+  "devDependencies": {
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
+    "d3-array": "^3.2.4",
+    "d3-geo": "^3.1.1",
+    "playwright": "^1.49.0",
+    "sharp": "^0.34.0",
+    "topojson-client": "^3.1.0",
+    "topojson-server": "^3.0.1",
+    "topojson-simplify": "^3.0.3"
+  }
+}

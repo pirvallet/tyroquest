@@ -1,0 +1,209 @@
+[
+  {
+    "id": "fraiche",
+    "nom": "Pâte fraîche",
+    "pluriel": "pâtes fraîches",
+    "court": "Pas d'affinage",
+    "procede": [
+      "Lait",
+      "*Caillage lactique, lent",
+      "Égouttage doux",
+      "Mangé tout de suite"
+    ],
+    "fabrique": "Le caillé est simplement égoutté, puis mangé quelques jours après. Il n'a pas le temps de développer de croûte.",
+    "texture": "Humide, légère, crémeuse ou grumeleuse",
+    "gout": "Lactique, acidulé, très doux",
+    "exemples": [
+      "Brousse",
+      "Brocciu frais",
+      "Faisselle"
+    ],
+    "anecdote": "La faisselle doit son nom au moule percé dans lequel on l'égoutte et la vend.",
+    "picto": "fraiche"
+  },
+  {
+    "id": "croute-fleurie",
+    "nom": "Pâte molle à croûte fleurie",
+    "pluriel": "pâtes molles à croûte fleurie",
+    "court": "Une flore blanche duveteuse",
+    "procede": [
+      "Lait",
+      "Caillage",
+      "Moulage à la louche, sans presser",
+      "*Flore blanche (Penicillium camemberti)",
+      "Affinage court"
+    ],
+    "fabrique": "Le caillé est moulé sans être pressé, puis une moisissure blanche couvre la croûte comme un duvet. Le fromage s'affine de l'extérieur vers le cœur.",
+    "texture": "Souple, crayeuse au cœur quand il est jeune, coulante à point",
+    "gout": "Lactique, champignon, beurre",
+    "exemples": [
+      "Camembert",
+      "Brie de Meaux",
+      "Chaource"
+    ],
+    "anecdote": "Un camembert « à cœur » n'a plus de centre crayeux : l'affinage, parti de la croûte, a atteint le milieu.",
+    "picto": "fleurie"
+  },
+  {
+    "id": "croute-lavee",
+    "nom": "Pâte molle à croûte lavée",
+    "pluriel": "pâtes molles à croûte lavée",
+    "court": "Une croûte frottée, orangée et odorante",
+    "procede": [
+      "Lait",
+      "Caillage",
+      "Moulage sans presser",
+      "*Lavages répétés à l'eau salée",
+      "Affinage en cave humide"
+    ],
+    "fabrique": "Pendant l'affinage, on frotte la croûte avec de l'eau salée, parfois de la bière ou du marc. Cela favorise les ferments du rouge, qui colorent la croûte en orangé et lui donnent son odeur puissante.",
+    "texture": "Souple à coulante, collante en surface",
+    "gout": "Plus doux que son odeur : animal, fumé, lactique",
+    "exemples": [
+      "Époisses",
+      "Munster",
+      "Maroilles",
+      "Mont d'or"
+    ],
+    "anecdote": "Beaucoup de croûtes lavées viennent de monastères : les moines les mangeaient pendant les jours maigres, où la viande était interdite.",
+    "picto": "lavee"
+  },
+  {
+    "id": "persillee",
+    "nom": "Pâte persillée",
+    "pluriel": "pâtes persillées",
+    "court": "Des moisissures bleues à l'intérieur",
+    "procede": [
+      "Lait",
+      "Caillage",
+      "*Ensemencement de Penicillium roqueforti",
+      "Moulage sans presser",
+      "*Piquage à l'aiguille pour aérer",
+      "Affinage en cave"
+    ],
+    "fabrique": "Une moisissure bleue est ajoutée au lait ou au caillé. On pique ensuite le fromage avec des aiguilles : l'air entre et la moisissure se développe le long des trous, en veines.",
+    "texture": "Grasse, crémeuse ou un peu friable",
+    "gout": "Salé, piquant, sous-bois ; très doux pour certains",
+    "exemples": [
+      "Roquefort",
+      "Bleu d'Auvergne",
+      "Fourme d'Ambert"
+    ],
+    "anecdote": "On appelle ces veines le « persillé » parce que, de loin, elles rappellent du persil haché.",
+    "picto": "persillee"
+  },
+  {
+    "id": "pressee-non-cuite",
+    "nom": "Pâte pressée non cuite",
+    "pluriel": "pâtes pressées non cuites",
+    "court": "Caillé pressé, sans être chauffé",
+    "procede": [
+      "Lait",
+      "Caillage à la présure",
+      "Découpage du caillé",
+      "*Pressage",
+      "Affinage de quelques semaines à plusieurs mois"
+    ],
+    "fabrique": "Le caillé est découpé puis pressé pour chasser le petit-lait, sans être chauffé. Le fromage se garde plus longtemps qu'une pâte molle.",
+    "texture": "Souple à ferme selon l'âge",
+    "gout": "Lactique, noisette, végétal",
+    "exemples": [
+      "Reblochon",
+      "Saint-nectaire",
+      "Cantal",
+      "Morbier"
+    ],
+    "anecdote": "Le reblochon tire son nom de la « rebloche », la seconde traite qu'on faisait en cachette du propriétaire des terres pour payer moins de taxes.",
+    "picto": "pnc"
+  },
+  {
+    "id": "pressee-cuite",
+    "nom": "Pâte pressée cuite",
+    "pluriel": "pâtes pressées cuites",
+    "court": "Caillé chauffé puis pressé",
+    "procede": [
+      "Lait",
+      "Caillage à la présure",
+      "Découpage très fin du caillé",
+      "*Chauffage vers 50 °C",
+      "*Pressage fort",
+      "Long affinage"
+    ],
+    "fabrique": "Le caillé, découpé en grains très fins, est chauffé vers 50 °C puis fortement pressé. Il perd beaucoup d'eau, ce qui permet des meules énormes et des affinages de plusieurs années.",
+    "texture": "Ferme, souple, avec des cristaux en vieillissant",
+    "gout": "Fruité, noisette, grillé, de plus en plus intense avec l'âge",
+    "exemples": [
+      "Comté",
+      "Beaufort",
+      "Gruyère",
+      "Parmesan"
+    ],
+    "anecdote": "Les petits cristaux croquants des vieux fromages sont souvent de la tyrosine, un acide aminé découvert dans le fromage. Son nom vient du grec tyros, « fromage », comme celui de Tyroquest.",
+    "picto": "pc"
+  },
+  {
+    "id": "filee",
+    "nom": "Pâte filée",
+    "pluriel": "pâtes filées",
+    "court": "Caillé étiré dans l'eau chaude",
+    "procede": [
+      "Lait",
+      "Caillage",
+      "Acidification du caillé",
+      "*Filage : étiré dans l'eau très chaude",
+      "Façonnage en boules"
+    ],
+    "fabrique": "Le caillé acidifié est plongé dans l'eau très chaude, puis étiré et replié jusqu'à devenir élastique, en longues fibres.",
+    "texture": "Élastique, fibreuse, filante quand elle chauffe",
+    "gout": "Lait frais, légèrement acidulé",
+    "exemples": [
+      "Mozzarella",
+      "Burrata"
+    ],
+    "anecdote": "La burrata est une poche de mozzarella remplie de stracciatella, des lambeaux de pâte filée mêlés de crème.",
+    "picto": "filee"
+  },
+  {
+    "id": "chevre",
+    "nom": "Chèvre",
+    "pluriel": "chèvres",
+    "court": "Caillage lactique en général, croûte naturelle ou cendrée",
+    "procede": [
+      "Lait de chèvre",
+      "*Caillage lactique, lent (24 h)",
+      "Moulage à la louche",
+      "Parfois roulé dans la cendre",
+      "Affinage de quelques jours à quelques semaines"
+    ],
+    "fabrique": "Le lait caille lentement, surtout par acidification. La pâte est fragile et fine ; avec l'âge, elle sèche et devient cassante.",
+    "texture": "Fondante jeune, sèche et cassante affinée",
+    "gout": "Acidulé, noisette, chèvre de plus en plus marqué avec l'âge",
+    "exemples": [
+      "Crottin de Chavignol",
+      "Sainte-maure de Touraine",
+      "Valençay"
+    ],
+    "anecdote": "La légende veut que le valençay ait perdu la pointe de sa pyramide parce que Napoléon, au retour d'Égypte, l'aurait tranchée d'un coup de sabre.",
+    "picto": "chevre"
+  },
+  {
+    "id": "fondu",
+    "nom": "Fromage fondu",
+    "pluriel": "fromages fondus",
+    "court": "Un fromage refondu",
+    "procede": [
+      "Lait écrémé",
+      "Caillage lactique : le metton",
+      "*Fonte avec eau, beurre et sel",
+      "Mise en pot"
+    ],
+    "fabrique": "On fait fondre un fromage déjà fabriqué, ici le metton, avec de l'eau ou du lait, du beurre et du sel. Le résultat est une crème fluide.",
+    "texture": "Fluide, filante",
+    "gout": "Doux, lactique, beurré",
+    "exemples": [
+      "Cancoillotte"
+    ],
+    "anecdote": "Cette famille n'est pas dans la liste classique des fromages : elle est ajoutée ici pour la cancoillotte, seul fromage fondu sous IGP.",
+    "picto": "fondu"
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "lait",
+    "titre": "Le lait",
+    "sous": "Tout commence là",
+    "schema": ["Vache", "Chèvre", "Brebis", "Bufflonne"],
+    "schemaType": "choix",
+    "essentiel": [
+      "L'espèce donne la couleur et le goût : pâte jaune et lactique pour la vache, blanche et acidulée pour la chèvre, riche et grasse pour la brebis.",
+      "Cru, thermisé (chauffé doucement) ou pasteurisé (chauffé à 72 °C) : plus le lait est chauffé, moins il garde de ferments naturels, et plus le goût est neutre.",
+      "La saison compte : l'herbe d'été donne un lait jaune et parfumé, le foin d'hiver un lait plus blanc."
+    ],
+    "anecdote": "Un comté d'été et un comté d'hiver, faits dans la même fruitière, n'ont pas la même couleur : c'est le carotène de l'herbe fraîche qui jaunit la pâte.",
+    "fromages": ["comte", "salers"]
+  },
+  {
+    "id": "caillage",
+    "titre": "Le caillage",
+    "sous": "Du liquide au solide",
+    "schema": ["*Présure : rapide, caillé souple", "*Acidification lactique : lente, caillé fragile"],
+    "schemaType": "choix",
+    "essentiel": [
+      "Pour faire du fromage, on fait cailler le lait : ses protéines s'agglomèrent en un gel, le caillé, et libèrent un liquide, le petit-lait.",
+      "La présure (une enzyme tirée de l'estomac du veau) fait cailler vite : le caillé est souple et donne des fromages qui se gardent.",
+      "L'acidification lactique, par les ferments, est lente : le caillé est fragile. C'est la voie des chèvres et des fromages frais."
+    ],
+    "anecdote": "La légende veut qu'un berger ait découvert le fromage en transportant du lait dans une gourde faite d'un estomac d'animal : la présure avait fait le travail.",
+    "fromages": ["cancoillotte"]
+  },
+  {
+    "id": "travail",
+    "titre": "Le caillé travaillé",
+    "sous": "Découper, chauffer, presser",
+    "schema": ["Caillé", "Découpé finement", "*Chauffé ou non", "*Pressé ou non", "Moulé et salé"],
+    "schemaType": "flux",
+    "essentiel": [
+      "Plus on découpe le caillé finement, plus il perd d'eau : le fromage sera plus ferme.",
+      "Ni chauffé ni pressé : une pâte molle. Pressé sans être chauffé : une pâte pressée non cuite. Chauffé puis pressé : une pâte pressée cuite.",
+      "Moins il reste d'eau, plus le fromage peut vieillir longtemps et être gros."
+    ],
+    "anecdote": "Un comté de 40 kg et un saint-nectaire de 1,7 kg partent du même lait de vache : c'est le travail du caillé qui les sépare.",
+    "fromages": ["comte", "saint-nectaire", "cantal"]
+  },
+  {
+    "id": "affinage",
+    "titre": "L'affinage",
+    "sous": "Le temps et la cave",
+    "schema": ["*Flore blanche : croûte fleurie", "*Lavages : croûte lavée", "*Moisissure interne : persillé", "*Brossage : croûte naturelle"],
+    "schemaType": "choix",
+    "essentiel": [
+      "En cave, des micro-organismes transforment le fromage. La croûte qu'on voit dit comment il a été affiné.",
+      "Une flore blanche donne une croûte fleurie, des lavages à l'eau salée une croûte lavée orangée, une moisissure bleue des veines à l'intérieur.",
+      "La durée compte : quelques jours pour un chèvre, trois ans pour un vieux comté."
+    ],
+    "anecdote": "Le saint-nectaire s'affine sur de la paille de seigle, en cave humide : sa croûte se couvre de moisissures grises, jaunes et rouges.",
+    "fromages": ["mont-d-or", "bleu-d-auvergne", "saint-nectaire"]
+  },
+  {
+    "id": "famille",
+    "titre": "Une famille, un terroir",
+    "sous": "Ce qu'on trouve dans l'assiette",
+    "schema": ["Lait", "Caillage", "Caillé travaillé", "Affinage", "*Une famille : texture, force, arômes", "*Un terroir : nom, appellation, saison"],
+    "schemaType": "flux",
+    "essentiel": [
+      "Les choix de fabrication rangent chaque fromage dans une famille : c'est elle qui annonce sa texture, sa force et ses arômes.",
+      "Le terroir ajoute un nom, souvent une appellation (AOP ou IGP), une race de vache, une saison.",
+      "Devant un plateau, pose-toi trois questions : quel lait ? quelle famille ? d'où vient-il ? Les noms se rangent alors d'eux-mêmes."
+    ],
+    "anecdote": "Comté, beaufort et gruyère se ressemblent parce qu'ils sont de la même famille, la pâte pressée cuite, née dans les montagnes où il fallait des fromages qui passent l'hiver.",
+    "fromages": ["comte", "morbier", "fourme-d-ambert"]
+  }
+]

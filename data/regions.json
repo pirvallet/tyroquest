@@ -1,0 +1,16 @@
+[
+  {
+    "id": "auvergne",
+    "nom": "Auvergne",
+    "deps": ["03", "12", "15", "43", "63"],
+    "accroche": "Des volcans, de l'herbe grasse et des vaches Salers : le pays des grandes fourmes pressées et des bleus.",
+    "aussi": ["fourme de Montbrison (AOP)", "tome fraîche de l'Aubrac (IGP)"]
+  },
+  {
+    "id": "jura",
+    "nom": "Jura et Franche-Comté",
+    "deps": ["01", "25", "39"],
+    "accroche": "Les fruitières de village, le lait cru des Montbéliardes et le vin jaune : un terroir de fromages et de vins qui vont ensemble.",
+    "aussi": ["emmental français Est-Central (IGP)", "gruyère (IGP française)"]
+  }
+]
