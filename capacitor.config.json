@@ -1,0 +1,19 @@
+{
+  "appId": "fr.tyroquest.app",
+  "appName": "Tyroquest",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#fffdf8"
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "initialViewportFitValueHint": "cover",
+      "style": "LIGHT"
+    },
+    "StatusBar": {
+      "style": "LIGHT",
+      "backgroundColor": "#fffdf8"
+    }
+  }
+}

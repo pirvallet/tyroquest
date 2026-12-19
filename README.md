@@ -2,9 +2,15 @@
 
 L'appli pour apprendre le fromage, du lait à l'assiette.
 
-Version 0.1 : le prototype. Le parcours d'accueil « Du lait à l'assiette », les neuf familles de fromages, deux bassins (Auvergne et Jura, 12 fromages), quatre jeux (Qui suis-je ?, Reconnais-le, Le tri, Le chariot du resto) et un carnet de dégustation avec export et import JSON. L'appli fonctionne sans Internet, dans un seul fichier.
+Version 0.1 : le prototype, en appli Android (APK) et en page web. Le parcours d'accueil « Du lait à l'assiette », les neuf familles de fromages, deux bassins (Auvergne et Jura, 12 fromages), quatre jeux (Qui suis-je ?, Reconnais-le, Le tri, Le chariot du resto) et un carnet de dégustation avec export et import JSON. L'appli fonctionne sans Internet, dans un seul fichier.
 
-## Essayer l'appli
+## Installer l'application (Android)
+
+1. Sur le téléphone, ouvrir la page [Releases](https://github.com/pirvallet/tyroquest/releases/latest) de ce dépôt et télécharger le fichier `Tyroquest-x.y.z.apk`.
+2. L'ouvrir. Android demande d'autoriser l'installation depuis le navigateur : accepter, puis « Installer ».
+3. Pour une nouvelle version, refaire la même chose : la progression et le carnet sont conservés.
+
+## Essayer la version web
 
 Ouvre le fichier `dist/index.html` dans Chrome ou Safari (double-clic). Sur un téléphone, envoie-toi ce fichier et ouvre-le dans le navigateur. La progression et le carnet restent dans le navigateur qui a ouvert le fichier : pense à exporter ton carnet de temps en temps.
 
@@ -30,6 +36,7 @@ Node.js est dans `~/.local/node/current/bin` : `export PATH=~/.local/node/curren
 - `npm run build` : assemble `dist/index.html` à partir de `src/` et `data/`
 - `npm test` : parcourt toute l'appli dans Chrome et échoue à la moindre erreur ; captures dans `tests/shots/`
 - `npm run images:candidats` : cherche des photos libres sur Wikimedia Commons et produit la planche contact `assets/images/candidats/planche.html`
+- `npm run apk` : produit l'APK Android (Java 21 et le SDK Android : `JAVA_HOME=$(/usr/libexec/java_home -v 21) ANDROID_HOME=~/Library/Android/sdk`)
 - `npm run images:integrer` : intègre les photos choisies (`choix.json`) et les images générées (`a-integrer/`), puis met à jour `credits.json`
 
 On ne modifie jamais `dist/` à la main : on modifie `src/` ou `data/`, puis on relance le build et le test.

@@ -69,7 +69,7 @@ const ftopo = simplify(topojson.topology({ france: { type: 'FeatureCollection', 
 
 const DB = { regions, familles, fromages, aromes, cours, chariot, credits, ftopo };
 const lib = p => rd('node_modules/' + p);
-const libs = [lib('d3-array/dist/d3-array.min.js'), lib('d3-geo/dist/d3-geo.min.js'), lib('topojson-client/dist/topojson-client.min.js')].join('\n');
+const libs = [lib('@capacitor/core/dist/capacitor.js'), lib('d3-array/dist/d3-array.min.js'), lib('d3-geo/dist/d3-geo.min.js'), lib('topojson-client/dist/topojson-client.min.js')].join('\n');
 
 // Polices embarquées (licence SIL OFL 1.1) : l'appli fonctionne sans Internet
 const LATIN = 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD';

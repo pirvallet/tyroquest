@@ -9,3 +9,5 @@ Thumbs.db
 # Outils
 node_modules/
 tests/shots/
+android/app/build/
+*.apk

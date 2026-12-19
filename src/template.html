@@ -348,12 +348,16 @@ const PALIERS = ['Reconnaître','Restituer'];
 const recall = (r, t=today()) => r && r.iv ? Math.pow(0.9, Math.max(0, t-r.last)/r.iv) : 0;
 
 /* =================== SAUVEGARDE =================== */
+// Version web : localStorage. Application Android : @capacitor/preferences (durable), localStorage gardé en copie.
+const CAP=window.Capacitor, NATIVE=!!(CAP && CAP.isNativePlatform && CAP.isNativePlatform());
+const Prefs=NATIVE ? CAP.registerPlugin('Preferences') : null;
 const KEY='tyroquest';
 const fresh = s => Object.assign({k:{}, opt:{}, ema:0.8, carnet:[]}, s||{});
 let S = fresh();
 try{ S = fresh(JSON.parse(localStorage.getItem(KEY)||'null')); }catch(e){}
 let saveWarned=false;
-const save = ()=>{ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ if(!saveWarned){ saveWarned=true; toast('Sauvegarde impossible sur ce navigateur'); } } };
+const save = ()=>{ const j=JSON.stringify(S); try{ localStorage.setItem(KEY, j); }catch(e){ if(!saveWarned && !Prefs){ saveWarned=true; toast('Sauvegarde impossible sur ce navigateur'); } } if(Prefs) Prefs.set({key:KEY, value:j}).catch(()=>{}); };
+if(Prefs) Prefs.get({key:KEY}).then(r=>{ if(r && r.value){ try{ S=fresh(JSON.parse(r.value)); if(currentView()!=='game' && currentView()!=='cours') renderAll(); }catch(e){} } else save(); }).catch(()=>{});
 
 const seen = k => !!S.k[k];
 const score = k => S.k[k] ? S.k[k].s : 0;
@@ -882,10 +886,18 @@ function renderCarnet(){
 $('degList').addEventListener('click', e=>{ const b=e.target.closest('[data-d]'); if(b) formDeg(b.dataset.d); });
 $('newDeg').onclick=()=>formDeg(null);
 // Export et import : un fichier JSON avec le carnet et la progression
-$('exportBtn').onclick=()=>{
+$('exportBtn').onclick=async ()=>{
   const data={app:'tyroquest', version:VERSION, exporte:new Date().toISOString(), carnet:S.carnet, progression:{k:S.k, opt:S.opt, ema:S.ema}};
+  const nom=`tyroquest-carnet-${new Date().toISOString().slice(0,10)}.json`;
+  if(NATIVE){ // Sur Android : on écrit le fichier, puis on ouvre le menu Partager (Drive, mail, Fichiers…)
+    try{ const FS=CAP.registerPlugin('Filesystem'), Share=CAP.registerPlugin('Share');
+      const r=await FS.writeFile({path:nom, data:JSON.stringify(data, null, 2), directory:'CACHE', encoding:'utf8'});
+      await Share.share({title:'Mon carnet Tyroquest', files:[r.uri], dialogTitle:'Enregistrer ou envoyer le carnet'}); }
+    catch(e){ if(!/cancel/i.test(String(e && e.message))) toast('Export impossible : '+(e && e.message || e)); }
+    return;
+  }
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type:'application/json'}));
-  a.download=`tyroquest-carnet-${new Date().toISOString().slice(0,10)}.json`; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  a.download=nom; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 500);
   toast('Fichier exporté');
 };
 $('importBtn').onclick=()=>$('importFile').click();
@@ -905,6 +917,24 @@ $('importFile').onchange=async e=>{
 /* =================== DÉMARRAGE =================== */
 if(!S.opt.accueil){ coursFrom='carte'; coursK=0; show('cours'); renderCours(); }
 else renderCarte();
+
+/* =================== APPLICATION ANDROID =================== */
+if(NATIVE){
+  // Bouton retour : ferme la fiche, le cours ou la partie, revient au bassin puis à la carte ; ne quitte l'appli que depuis la carte de France
+  const App=CAP.registerPlugin('App');
+  App.addListener('backButton', ()=>{
+    if(sheetOpen) closeSheet();
+    else if(currentView()==='cours') closeCours();
+    else if(currentView()==='game') $('quit').click();
+    else if(currentView()==='end') goTab('jeux');
+    else if(tab!=='carte') goTab('carte');
+    else if(regionOpen) $('rvBack').click();
+    else App.exitApp();
+  });
+  const Bar=CAP.registerPlugin('StatusBar');
+  Bar.setStyle({style:'LIGHT'}).catch(()=>{});
+  Bar.setBackgroundColor({color:'#fffdf8'}).catch(()=>{});
+}
 </script>
 </body>
 </html>

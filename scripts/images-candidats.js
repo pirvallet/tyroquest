@@ -36,8 +36,10 @@ async function api(params) {
 }
 // Les images d'un fromage viennent de sa catégorie sur Commons (« Cantal (cheese) », « Gaperon »…) et de ses sous-catégories.
 // On évite le moteur de recherche de Commons, souvent saturé pour les clients sans compte.
+// Noms de catégorie qui ne suivent pas le nom du fromage
+const COMMONS = { 'mont-d-or': ["Mont d'Or, France"] };
 const variantes = f => { const n = f.nom.replace(/^./, c => c.toUpperCase()), N = n.replace(/-(.)/g, (m, c) => '-' + c.toUpperCase());
-  return [...new Set([n, N, f.nom])].flatMap(x => [`${x} (cheese)`, `${x} cheese`, `${x}, France (cheese)`, x]).map(x => 'Category:' + x); };
+  return [...new Set([n, N, f.nom, ...(COMMONS[f.id] || [])])].flatMap(x => [`${x} (cheese)`, `${x} cheese`, `${x}, France (cheese)`, x]).map(x => 'Category:' + x); };
 async function existantes(titres) {
   const ok = new Set();
   for (let i = 0; i < titres.length; i += 50) {
@@ -61,7 +63,9 @@ async function fichiers(cat) {
   for (const f of fromages) {
     if (only.length && !only.includes(f.id)) continue;
     const vus = new Map();
-    const cats = [...CATS].filter(c => variantes(f).includes(c));
+    // « Cantal » ou « Salers » tout court désignent aussi un département ou un village : on préfère la catégorie du fromage
+    let cats = [...CATS].filter(c => variantes(f).includes(c));
+    if (cats.some(c => /cheese/i.test(c))) cats = cats.filter(c => /cheese/i.test(c));
     if (!cats.length) console.log(`  ${f.nom} : pas de catégorie trouvée sur Commons`);
     for (const cat of cats) {
       for (const p of await fichiers(cat)) {

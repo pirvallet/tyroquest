@@ -7,9 +7,14 @@
     "build": "node scripts/build.js",
     "test": "node tests/smoke.js",
     "images:candidats": "node scripts/images-candidats.js",
-    "images:integrer": "node scripts/images-integrer.js"
+    "images:integrer": "node scripts/images-integrer.js",
+    "android": "npm run build && npx cap sync android",
+    "apk": "npm run android && cd android && ./gradlew assembleDebug",
+    "icons": "node scripts/icon.js && npx capacitor-assets generate --android"
   },
   "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "8.7.1",
     "@fontsource-variable/fraunces": "^5.3.0",
     "@fontsource/inter": "^5.3.0",
     "d3-array": "^3.2.4",
@@ -19,5 +24,14 @@
     "topojson-client": "^3.1.0",
     "topojson-server": "^3.0.1",
     "topojson-simplify": "^3.0.3"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.7.1",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "8.7.1",
+    "@capacitor/filesystem": "^8.0.0",
+    "@capacitor/preferences": "^8.0.1",
+    "@capacitor/share": "^8.0.0",
+    "@capacitor/status-bar": "^8.0.4"
   }
 }
